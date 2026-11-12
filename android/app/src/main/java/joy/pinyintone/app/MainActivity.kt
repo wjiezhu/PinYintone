@@ -14,6 +14,7 @@ import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import joy.pinyintone.app.audio.SyntheticMic
 import joy.pinyintone.app.locale.AppLocale
+import kotlinx.coroutines.launch
 import joy.pinyintone.app.ui.onboarding.LanguagePickerScreen
 import joy.pinyintone.app.ui.onboarding.LanguageScreen
 import joy.pinyintone.app.ui.onboarding.LoginScreen
@@ -55,9 +56,20 @@ class MainActivity : ComponentActivity() {
             joy.pinyintone.app.ui.freetext.prefillForTesting = intent.getStringExtra("pt_text")
         }
         super.onCreate(savedInstanceState)
+        val app = application as PinyintoneApp
         lifecycle.addObserver(object : DefaultLifecycleObserver {
-            // 不在后台录音：切走时正在录的这一次如实记为中断
-            override fun onStop(owner: LifecycleOwner) = practice.onBackgrounded()
+            // 回到前台：补送账号资料、刷新研究配置、上传没送出去的练习记录与研究数据（与 iOS 的 AppSync 相同）。
+            // 研究会话：后台超过 30 分钟算新的一次（字典 §7 的操作定义）
+            override fun onStart(owner: LifecycleOwner) {
+                app.research.session.willEnterForeground()
+                app.appScope.launch { app.onForeground() }
+            }
+            // 不在后台录音：切走时正在录的这一次如实记为中断；没传完的研究数据再传一次
+            override fun onStop(owner: LifecycleOwner) {
+                practice.onBackgrounded()
+                app.research.session.didEnterBackground()
+                app.scheduleResearchFlush()
+            }
             // 从系统设置回来：重查麦克风权限与中文语音，不需要重启
             override fun onResume(owner: LifecycleOwner) = practice.onResumed(
                 checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED)
