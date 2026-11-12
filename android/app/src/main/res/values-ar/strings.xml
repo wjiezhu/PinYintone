@@ -70,8 +70,12 @@
     <string name="login_err_code_expired">لم يعد هذا الرمز صالحًا. اطلب رمزًا جديدًا.</string>
     <string name="login_err_cooldown">تم إرسال رمز قبل قليل. استخدمه، أو انتظر %1$d ثانية لطلب رمز جديد.</string>
     <string name="login_err_rate_limited">تم طلب عدد كبير من الرموز. حاول مرة أخرى بعد ساعة.</string>
+    <string name="login_err_email_unavailable">تسجيل الدخول بالبريد الإلكتروني غير متاح حاليًا. حاول مرة أخرى لاحقًا.</string>
     <string name="login_err_send_failed">تعذّر إرسال الرمز الآن. حاول لاحقًا أو أخبر الباحث.</string>
     <string name="login_err_network">تعذّر الاتصال بالخادم. تحقّق من اتصالك بالإنترنت وحاول مرة أخرى.</string>
     <string name="login_err_google">لم ينجح تسجيل الدخول عبر Google. حاول مرة أخرى أو سجّل الدخول ببريدك الإلكتروني.</string>
     <string name="login_err_generic">لم ينجح تسجيل الدخول. حاول مرة أخرى.</string>
+
+    <!-- 模块 -->
+    <string name="freetext_requires_android10">يتطلب تمرين النص الحر أندرويد 10 أو أحدث: لا تستطيع الإصدارات الأقدم تحويل الحروف الصينية إلى بينيين. تمرين النبرات وتمرين النفَس يعملان على هذا الهاتف.</string>
 </resources>

@@ -17,12 +17,16 @@ import joy.pinyintone.app.locale.AppLocale
 import joy.pinyintone.app.ui.onboarding.LanguagePickerScreen
 import joy.pinyintone.app.ui.onboarding.LanguageScreen
 import joy.pinyintone.app.ui.onboarding.LoginScreen
-import joy.pinyintone.app.ui.practice.TonePracticeScreen
 import joy.pinyintone.app.ui.practice.TonePracticeViewModel
-import joy.pinyintone.app.ui.settings.DiagnosticsScreen
-import joy.pinyintone.app.ui.settings.SettingsScreen
+import joy.pinyintone.app.ui.MainShell
 import joy.pinyintone.app.ui.theme.PinyintoneTheme
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.ExperimentalComposeUiApi
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.mutableStateOf
@@ -32,6 +36,7 @@ import androidx.compose.runtime.setValue
 /**
  * 这一阶段只有声调练习页、设置与诊断信息（登录、首页、上传同步、研究流程都还没做）。
  */
+@OptIn(ExperimentalComposeUiApi::class)
 class MainActivity : ComponentActivity() {
 
     private val practice: TonePracticeViewModel by viewModels()
@@ -47,6 +52,7 @@ class MainActivity : ComponentActivity() {
                 "silent" -> SyntheticMic.Kind.SILENT
                 else -> null
             }
+            joy.pinyintone.app.ui.freetext.prefillForTesting = intent.getStringExtra("pt_text")
         }
         super.onCreate(savedInstanceState)
         lifecycle.addObserver(object : DefaultLifecycleObserver {
@@ -59,7 +65,10 @@ class MainActivity : ComponentActivity() {
         // 启动时查一次新版本；失败静默，不打扰练习
         (application as PinyintoneApp).updates.checkOnce()
         setContent {
-            PinyintoneTheme { AppRoot() }
+            PinyintoneTheme {
+                // testTag 当作 resource-id 暴露给 UI Automator：模拟器上的端到端检查按它找控件
+                Box(Modifier.fillMaxSize().semantics { testTagsAsResourceId = true }) { AppRoot() }
+            }
         }
     }
 
@@ -98,18 +107,7 @@ class MainActivity : ComponentActivity() {
                     LoginScreen(onChangeLanguage = { pickingLanguage = true })
                 }
             }
-            else -> {
-                // 页面少，不引导航库：练习 → 设置 → 诊断信息
-                var route by rememberSaveable { mutableStateOf(Route.PRACTICE) }
-                when (route) {
-                    Route.PRACTICE -> TonePracticeScreen(practice, onOpenSettings = { route = Route.SETTINGS })
-                    Route.SETTINGS -> SettingsScreen(practice, onBack = { route = Route.PRACTICE },
-                                                     onOpenDiagnostics = { route = Route.DIAGNOSTICS })
-                    Route.DIAGNOSTICS -> DiagnosticsScreen(practice.player, onBack = { route = Route.SETTINGS })
-                }
-            }
+            else -> MainShell(practice, onChooseLanguage = ::choose)
         }
     }
-
-    private enum class Route { PRACTICE, SETTINGS, DIAGNOSTICS }
 }

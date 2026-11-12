@@ -76,6 +76,27 @@ abstract class CopySharedCorpusTask : DefaultTask() {
     }
 }
 
+/**
+ * App 图标：用 iOS 那张（`Assets.xcassets/AppIcon.appiconset/icon-1024.png`），构建时复制进生成的资源目录，
+ * 作为自适应图标的背景层。两端同一个图标，仓库里不另存一份。
+ */
+abstract class CopyAppIconTask : DefaultTask() {
+    @get:InputFile
+    @get:PathSensitive(PathSensitivity.RELATIVE)
+    abstract val iconFile: RegularFileProperty
+
+    @get:OutputDirectory
+    abstract val outputDir: DirectoryProperty
+
+    @TaskAction
+    fun run() {
+        val out = outputDir.get().asFile
+        out.deleteRecursively()
+        val dir = File(out, "drawable-nodpi").apply { mkdirs() }
+        iconFile.get().asFile.copyTo(File(dir, "ic_launcher_art.png"))
+    }
+}
+
 class IosStringsPlugin : Plugin<Project> {
     override fun apply(project: Project) {
         project.tasks.register("generateIosStrings", GenerateIosStringsTask::class.java) {
@@ -84,6 +105,13 @@ class IosStringsPlugin : Plugin<Project> {
             it.localizationsDir.set(project.rootProject.layout.projectDirectory.dir("../PinYintone/Resources/Localizations"))
             it.keysFile.set(project.layout.projectDirectory.file("ios-strings.keys"))
             it.outputDir.set(project.layout.buildDirectory.dir("generated/iosStrings/res"))
+        }
+        project.tasks.register("copyAppIcon", CopyAppIconTask::class.java) {
+            it.group = "pinyintone"
+            it.description = "把 iOS 的 App 图标复制进生成的资源目录"
+            it.iconFile.set(project.rootProject.layout.projectDirectory
+                .file("../PinYintone/Assets.xcassets/AppIcon.appiconset/icon-1024.png"))
+            it.outputDir.set(project.layout.buildDirectory.dir("generated/appIcon/res"))
         }
         project.tasks.register("copySharedCorpus", CopySharedCorpusTask::class.java) {
             it.group = "pinyintone"

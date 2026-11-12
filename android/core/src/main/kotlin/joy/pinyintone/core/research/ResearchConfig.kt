@@ -32,6 +32,9 @@ class ResearchMaterials(
  */
 object ResearchConsentText {
     const val FIELD_SESSION = "consent-1.1"
+
+    /** 参与者可以联系的微信号（汉语问题、学习资料），与 iOS `ResearchConsent.wechatID` 相同 */
+    const val WECHAT_ID = "herecomes_zhuozhuo"
     val SUPPORTED_VERSIONS = setOf(FIELD_SESSION)
 
     /** 依次显示的段落（标题键, 正文键），与 iOS `ResearchConsent.Text.sections` 相同 */

@@ -25,6 +25,8 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import joy.pinyintone.core.research.SurveyCenter
+import joy.pinyintone.core.research.ToneResearchBridge
 
 /** 界面要的全部状态（一次快照） */
 data class PracticeUi(
@@ -54,6 +56,12 @@ class TonePracticeViewModel(app: Application) : AndroidViewModel(app) {
 
     private val deps = app as PinyintoneApp
     private val session = TonePracticeSession(deps.corpus, deps.practiceStore, deps.recordSink, deps.recordContext)
+    /** 研究日志：只在**实际发生**时记；没参加研究时全是空操作 */
+    private val research = ToneResearchBridge(deps.research)
+
+    /** 使用后问卷的邀请：用户结束看当前反馈之后才出现，不打断正在看的反馈 */
+    private val _postSurveyInvitation = MutableStateFlow(false)
+    val postSurveyInvitation: StateFlow<Boolean> = _postSurveyInvitation
     private val recorder: MicSource = syntheticKind
         ?.takeIf { BuildConfig.SYNTHETIC_MIC_ALLOWED }
         ?.let { kind -> SyntheticMic(kind) { session.lexeme?.tones ?: emptyList() } }
@@ -76,8 +84,10 @@ class TonePracticeViewModel(app: Application) : AndroidViewModel(app) {
             _ui.value = snapshot()
             maybeLoadRealReference()
         }
+        session.observer = research
         player.onPlaybackStarted = {
-            // 示范实际开始发声。研究流程接入后在这里记 model_audio_started（不在点击时记）
+            // 示范**实际开始发声**（TTS 引擎的 onStart），不在点击时记（禁令 26）
+            research.modelAudioStarted()
         }
         session.loadCurrent()
     }
@@ -92,15 +102,62 @@ class TonePracticeViewModel(app: Application) : AndroidViewModel(app) {
 
     // ---------- 选词与模式 ----------
 
-    fun next() { stopSample(); session.loadNext() }
-    fun select(id: String) { stopSample(); session.select(id) }
-    fun tryAgain() { session.clearFeedbackForRetry() }
+    fun next() { finishViewingFeedback(); stopSample(); session.loadNext() }
+    fun select(id: String) { finishViewingFeedback(); stopSample(); session.select(id) }
+    fun tryAgain() { finishViewingFeedback(); session.clearFeedbackForRetry() }
+
+    /** 从首页进入：指定词（「继续练习」）或上次停留的词。自测中途离开过的，回到普通练习 */
+    fun openWord(lexemeID: String?) {
+        if (session.isRecording) { recorder.stop(); session.cancelRecording() }
+        if (session.mode == TonePracticeSession.Mode.SELF_TEST) session.endSelfTest()
+        if (lexemeID != null) session.select(lexemeID) else session.loadCurrent()
+        // 上次达到条件但没来得及邀请的（比如 App 被杀），进练习页时补上
+        if (session.feedback == null) finishViewingFeedback()
+    }
+
+    /** 离开练习页：录音中就放弃这一次（不分析、没有成绩），停掉示范 */
+    fun leave() {
+        if (session.isRecording) { recorder.stop(); session.cancelRecording() }
+        stopSample()
+        finishViewingFeedback()
+    }
 
     fun setStyle(style: FeedbackStyle) {
         if (session.isBusy) return   // 录音、分析中换模式会让「看到的线 ≠ 评分的线」
+        val old = _style.value
         _style.value = style
         deps.practiceStore.feedbackStyle = style
+        // 只在用户**实际切换**时记
+        research.feedbackModeChanged(old, style)
     }
+
+    /**
+     * 结果**已经呈现在屏幕上**。由结果区出现时调用，不是在算出结果时（禁令 26）。
+     * 按尝试编号去重——重组、旋转屏幕都不会重复计。
+     */
+    fun feedbackShown() {
+        if (session.stage != Stage.Feedback || session.mode != TonePracticeSession.Mode.PRACTICE) return
+        research.feedbackDidAppear(_style.value)
+    }
+
+    /** 用户结束了对当前反馈的查看（换词、再试、离开页面）。使用后问卷的邀请只在这之后出现 */
+    private fun finishViewingFeedback() {
+        if (session.mode != TonePracticeSession.Mode.PRACTICE || _postSurveyInvitation.value) return
+        if (deps.research.surveys.consumePostInvitationIfDue() != null) _postSurveyInvitation.value = true
+    }
+
+    /** 邀请的三个出口：现在填写 · 稍后填写 · 不填写。三者分别记录 */
+    fun answerPostSurveyInvitation(choice: SurveyChoice) {
+        _postSurveyInvitation.value = false
+        val key = SurveyCenter.POST_KEY
+        when (choice) {
+            SurveyChoice.NOW -> Unit
+            SurveyChoice.LATER -> deps.research.surveys.deferSurvey(key)
+            SurveyChoice.DECLINE -> deps.research.surveys.decline(key)
+        }
+    }
+
+    enum class SurveyChoice { NOW, LATER, DECLINE }
 
     fun beginSelfTest() { stopSample(); session.beginSelfTest() }
 

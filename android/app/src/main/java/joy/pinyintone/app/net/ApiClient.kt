@@ -30,7 +30,13 @@ class ApiClient(private val baseUrl: String) : ResearchTransport {
     /** 发一个请求。没连上、超时抛 [IOException]；连上了就返回，状态码由调用方判断 */
     @Throws(IOException::class)
     fun call(method: String, path: String, query: Map<String, String> = emptyMap(), body: Any? = null,
-             timeoutMs: Int = TIMEOUT_MS): Response {
+             timeoutMs: Int = TIMEOUT_MS): Response =
+        callRaw(method, path, body?.let(::toJson), query, timeoutMs)
+
+    /** 同 [call]，请求体是已经写好的 JSON 文本 */
+    @Throws(IOException::class)
+    fun callRaw(method: String, path: String, jsonBody: String?, query: Map<String, String> = emptyMap(),
+                timeoutMs: Int = TIMEOUT_MS): Response {
         val qs = if (query.isEmpty()) "" else query.entries.joinToString("&", "?") { (k, v) ->
             "${URLEncoder.encode(k, "UTF-8")}=${URLEncoder.encode(v, "UTF-8")}"
         }
@@ -41,8 +47,8 @@ class ApiClient(private val baseUrl: String) : ResearchTransport {
             conn.readTimeout = timeoutMs
             conn.instanceFollowRedirects = false
             conn.setRequestProperty("Accept", "application/json")
-            if (body != null) {
-                val bytes = toJson(body).toByteArray(Charsets.UTF_8)
+            if (jsonBody != null) {
+                val bytes = jsonBody.toByteArray(Charsets.UTF_8)
                 conn.doOutput = true
                 conn.setRequestProperty("Content-Type", "application/json")
                 conn.setFixedLengthStreamingMode(bytes.size)

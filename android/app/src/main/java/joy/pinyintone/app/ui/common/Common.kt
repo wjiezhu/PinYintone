@@ -277,3 +277,12 @@ fun BottomBar(content: @Composable ColumnScope.() -> Unit) {
 
 /** 录音、提交等进行中时把内容压暗（不可点由各控件自己的 enabled 管） */
 fun Modifier.dimmedIf(condition: Boolean): Modifier = if (condition) alpha(0.5f) else this
+
+/**
+ * 技术值、邮箱、版本号按左到右排：放进阿拉伯语界面时，括号与单位不被双向算法挪到另一头
+ * （「Hz 16000」「(1) 0.1.0」那种）。用 Unicode 的左到右隔离符（U+2066 … U+2069），不影响周围文字的方向。
+ */
+fun ltr(value: String): String = LRI + value + PDI
+
+private const val LRI = '\u2066'.toString()
+private const val PDI = '\u2069'.toString()

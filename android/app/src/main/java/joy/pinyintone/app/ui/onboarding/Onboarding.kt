@@ -22,7 +22,6 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.Place
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
@@ -57,6 +56,7 @@ import joy.pinyintone.app.locale.AppLocale
 import joy.pinyintone.app.ui.common.BackTopBar
 import joy.pinyintone.app.ui.common.BrandWordmark
 import joy.pinyintone.app.ui.common.Dimens
+import joy.pinyintone.app.ui.common.ltr
 import joy.pinyintone.app.ui.common.EntryRow
 import joy.pinyintone.app.ui.common.Footnote
 import joy.pinyintone.app.ui.common.GroupTitle
@@ -275,7 +275,7 @@ fun LoginScreen(onChangeLanguage: () -> Unit) {
             }
         } else {
             Column(verticalArrangement = Arrangement.spacedBy(Dimens.s)) {
-                Text(stringResource(R.string.login_code_sent, "⁦$sentTo⁩"), color = c.textPrimary,
+                Text(stringResource(R.string.login_code_sent, ltr(sentTo)), color = c.textPrimary,
                      style = MaterialTheme.typography.bodyLarge)
                 GroupTitle(stringResource(R.string.login_code_label))
                 OutlinedTextField(code, { v -> code = v.filter(Char::isDigit).take(6) },
@@ -296,7 +296,7 @@ fun LoginScreen(onChangeLanguage: () -> Unit) {
         }
 
         PlainButton(stringResource(R.string.settings_language), onChangeLanguage, enabled = !busy,
-                    tag = "login.language", leading = Icons.Filled.Place)
+                    tag = "login.language")
     }
 }
 
@@ -339,7 +339,9 @@ private fun loginErrorMessage(code: String): Int = when (code) {
     "email_code_expired", "email_code_attempts_exceeded", "email_login_required" -> R.string.login_err_code_expired
     "email_code_cooldown" -> R.string.login_err_cooldown
     "email_code_rate_limited" -> R.string.login_err_rate_limited
-    "email_not_configured", "email_send_failed" -> R.string.login_err_send_failed
+    // 服务端还没配好发信（503 email_not_configured）：如实说「邮箱登录暂时不可用」
+    "email_not_configured", "http_503" -> R.string.login_err_email_unavailable
+    "email_send_failed" -> R.string.login_err_send_failed
     "identity_token_required", "identity_token_invalid", "identity_token_expired", "identity_token_audience",
     "identity_subject_mismatch", "identity_not_configured", "identity_provider_unavailable",
     "unsupported_provider" -> R.string.login_err_google

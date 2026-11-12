@@ -70,8 +70,12 @@
     <string name="login_err_code_expired">这个验证码已经不能用了，请重新发送验证码。</string>
     <string name="login_err_cooldown">刚刚已经发过验证码了。请用那一个，或者等 %1$d 秒后再重新发送。</string>
     <string name="login_err_rate_limited">请求验证码的次数太多了，请一小时后再试。</string>
+    <string name="login_err_email_unavailable">邮箱登录暂时不可用，请稍后再试。</string>
     <string name="login_err_send_failed">验证码暂时发不出去。请稍后再试，或告诉研究者。</string>
     <string name="login_err_network">连不上服务器。请检查网络后再试。</string>
     <string name="login_err_google">Google 登录没有成功。请再试一次，或改用邮箱登录。</string>
     <string name="login_err_generic">登录没有成功，请再试一次。</string>
+
+    <!-- 模块 -->
+    <string name="freetext_requires_android10">自由文本练习需要 Android 10 或更新的系统：更早的 Android 不能把汉字转成拼音。声调练习和送气练习在这台手机上都可以用。</string>
 </resources>

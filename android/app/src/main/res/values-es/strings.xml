@@ -70,8 +70,12 @@
     <string name="login_err_code_expired">Este código ya no se puede usar. Pide un código nuevo.</string>
     <string name="login_err_cooldown">Se acaba de enviar un código. Usa ese, o espera %1$d s para pedir uno nuevo.</string>
     <string name="login_err_rate_limited">Se han pedido demasiados códigos. Vuelve a intentarlo dentro de una hora.</string>
+    <string name="login_err_email_unavailable">El inicio de sesión con correo todavía no está disponible. Vuelve a intentarlo más tarde.</string>
     <string name="login_err_send_failed">No se ha podido enviar el código ahora. Inténtalo más tarde o avisa al investigador.</string>
     <string name="login_err_network">No se pudo conectar con el servidor. Comprueba tu conexión a Internet y vuelve a intentarlo.</string>
     <string name="login_err_google">El inicio de sesión con Google no funcionó. Vuelve a intentarlo o inicia sesión con tu correo.</string>
     <string name="login_err_generic">El inicio de sesión no funcionó. Vuelve a intentarlo.</string>
+
+    <!-- 模块 -->
+    <string name="freetext_requires_android10">La práctica de texto libre necesita Android 10 o más reciente: las versiones anteriores no pueden convertir los caracteres chinos en pinyin. La práctica de tonos y la de aspiración funcionan en este teléfono.</string>
 </resources>

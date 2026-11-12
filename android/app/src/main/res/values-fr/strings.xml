@@ -70,8 +70,12 @@
     <string name="login_err_code_expired">Ce code ne peut plus être utilisé. Demandez un nouveau code.</string>
     <string name="login_err_cooldown">Un code vient d\'être envoyé. Utilisez-le, ou attendez %1$d s pour en demander un nouveau.</string>
     <string name="login_err_rate_limited">Trop de codes ont été demandés. Réessayez dans une heure.</string>
+    <string name="login_err_email_unavailable">La connexion par e-mail n\'est pas encore disponible. Veuillez réessayer plus tard.</string>
     <string name="login_err_send_failed">Le code n\'a pas pu être envoyé pour le moment. Réessayez plus tard ou prévenez le chercheur.</string>
     <string name="login_err_network">Impossible de joindre le serveur. Vérifiez votre connexion Internet et réessayez.</string>
     <string name="login_err_google">La connexion avec Google n\'a pas fonctionné. Réessayez ou connectez-vous avec votre adresse e-mail.</string>
     <string name="login_err_generic">La connexion n\'a pas fonctionné. Veuillez réessayer.</string>
+
+    <!-- 模块 -->
+    <string name="freetext_requires_android10">La pratique du texte libre nécessite Android 10 ou plus récent : les versions plus anciennes ne savent pas convertir les caractères chinois en pinyin. La pratique des tons et de l\'aspiration fonctionne sur ce téléphone.</string>
 </resources>

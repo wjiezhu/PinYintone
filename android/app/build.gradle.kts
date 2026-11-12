@@ -1,4 +1,5 @@
 import java.util.Properties
+import joy.pinyintone.buildlogic.CopyAppIconTask
 import joy.pinyintone.buildlogic.CopySharedCorpusTask
 import joy.pinyintone.buildlogic.GenerateIosStringsTask
 
@@ -63,8 +64,8 @@ android {
         // API 26 = Android 8。ICU 拼音 / 分词（自由文本关卡）只在 API 29+ 启用
         minSdk = 26
         targetSdk = 35
-        versionCode = 1
-        versionName = "0.1.0"
+        versionCode = 2
+        versionName = "0.2.0"
 
         val apiBaseUrl = apiBaseUrlOverride ?: productionApiBaseUrl
         buildConfigField("String", "API_BASE_URL", "\"$apiBaseUrl\"")
@@ -145,6 +146,8 @@ androidComponents {
     onVariants { variant ->
         variant.sources.res?.addGeneratedSourceDirectory(
             tasks.named<GenerateIosStringsTask>("generateIosStrings"), GenerateIosStringsTask::outputDir)
+        variant.sources.res?.addGeneratedSourceDirectory(
+            tasks.named<CopyAppIconTask>("copyAppIcon"), CopyAppIconTask::outputDir)
         variant.sources.assets?.addGeneratedSourceDirectory(
             tasks.named<CopySharedCorpusTask>("copySharedCorpus"), CopySharedCorpusTask::outputDir)
     }

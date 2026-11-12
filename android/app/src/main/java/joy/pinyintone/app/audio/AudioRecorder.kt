@@ -35,6 +35,8 @@ class AudioRecorder(context: Context) : MicSource {
         fun onF0(hz: FloatArray)
         /** 录音中途失败或被系统打断（来电、被别的应用占用、读出错）。主线程 */
         fun onInterrupted()
+        /** 这一片（0.1 s，16 kHz 浮点样本）的原始样本。送气练习用它算能量；声调练习不用。主线程 */
+        fun onChunk(samples: FloatArray) {}
     }
 
     /** 启动失败。调用方必须给出可执行的重录提示，不得静默（CLAUDE.md 禁令 11） */
@@ -102,7 +104,9 @@ class AudioRecorder(context: Context) : MicSource {
     }
 
     private fun loop(rec: AudioRecord, rate: Int, listener: Listener) {
-        val chunker = f0Pipeline(rate) { batch -> main.post { if (running) listener.onF0(batch) } }
+        val chunker = f0Pipeline(rate, onChunk = { pcm -> main.post { if (running) listener.onChunk(pcm) } }) { batch ->
+            main.post { if (running) listener.onF0(batch) }
+        }
         val buf = ShortArray(maxOf(rate / 50, 256))   // 20 ms
         while (running) {
             val n = rec.read(buf, 0, buf.size)
@@ -184,13 +188,15 @@ interface MicSource {
  * 录音线程里的处理链：原始 PCM16（任意采样率）→ 16 kHz 1600 采样一片 → 帧化 512 / 128 → YIN。
  * 每片的 F0 交给 [onBatch]。真实麦克风与合成信号共用这一条。
  */
-internal fun f0Pipeline(inputRate: Int, onBatch: (FloatArray) -> Unit): PcmChunker {
+internal fun f0Pipeline(inputRate: Int, onChunk: ((FloatArray) -> Unit)? = null,
+                        onBatch: (FloatArray) -> Unit): PcmChunker {
     val f0 = F0Extractor()
     val framer = AudioFramer()
     val chunker = PcmChunker(inputRate)
     val pending = ArrayList<Float>(16)
     framer.onFrame = { pending.add(f0.extract(it)) }
     chunker.onChunk = { chunk ->
+        onChunk?.invoke(AudioFramer.floatSamples(chunk))
         framer.feed(chunk)
         val batch = pending.toFloatArray()
         pending.clear()

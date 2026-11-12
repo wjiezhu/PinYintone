@@ -35,7 +35,9 @@ class SyntheticMic(private val kind: Kind, private val tones: () -> List<Int>) :
         running = true
         val pcm = render(tones())
         thread = Thread({
-            val chunker = f0Pipeline(RATE) { batch -> main.post { if (running) listener.onF0(batch) } }
+            val chunker = f0Pipeline(RATE, onChunk = { pcm -> main.post { if (running) listener.onChunk(pcm) } }) { batch ->
+                main.post { if (running) listener.onF0(batch) }
+            }
             val step = RATE / 50   // 20 ms，按实时节奏送
             var i = 0
             while (running) {
@@ -55,7 +57,8 @@ class SyntheticMic(private val kind: Kind, private val tones: () -> List<Int>) :
 
     private fun render(tones: List<Int>): ShortArray {
         val out = ArrayList<Short>()
-        repeat(RATE / 5) { out.add(0) }                    // 200 ms 静音
+        // 先静 700 ms：送气练习的底噪校准是前 500 ms，校准期间不该有声音
+        repeat(RATE * 7 / 10) { out.add(0) }
         if (kind != Kind.SILENT) {
             var phase = 0.0
             for (t in tones) {
