@@ -122,3 +122,50 @@ fun jsonString(s: String): String {
     }
     return sb.append('"').toString()
 }
+
+/**
+ * 把 Map / List / String / 数字 / Boolean / null 写成 JSON。键按插入顺序输出。
+ * 数字：Float / Double 的 NaN、Infinity 不是合法 JSON，直接抛错——调用方不该把它们当成数据送出去。
+ */
+fun toJson(value: Any?): String = StringBuilder().also { writeJson(it, value) }.toString()
+
+private fun writeJson(sb: StringBuilder, v: Any?) {
+    when (v) {
+        null -> sb.append("null")
+        is String -> sb.append(jsonString(v))
+        is Boolean -> sb.append(v.toString())
+        is Json.Num -> sb.append(v.raw)
+        is Int, is Long, is Short, is Byte -> sb.append(v.toString())
+        is Float -> { require(v.isFinite()) { "非有限数不能写成 JSON：$v" }; sb.append(v.toString()) }
+        is Double -> { require(v.isFinite()) { "非有限数不能写成 JSON：$v" }; sb.append(v.toString()) }
+        is Map<*, *> -> {
+            sb.append('{')
+            var first = true
+            for ((k, x) in v) {
+                if (!first) sb.append(',')
+                first = false
+                sb.append(jsonString(k as String)).append(':')
+                writeJson(sb, x)
+            }
+            sb.append('}')
+        }
+        is Iterable<*> -> {
+            sb.append('[')
+            var first = true
+            for (x in v) {
+                if (!first) sb.append(',')
+                first = false
+                writeJson(sb, x)
+            }
+            sb.append(']')
+        }
+        is FloatArray -> writeJson(sb, v.toList())
+        is IntArray -> writeJson(sb, v.toList())
+        else -> error("不支持写成 JSON 的类型：${v::class}")
+    }
+}
+
+fun Any?.long(): Long = (this as Json.Num).raw.toLong()
+fun Any?.double(): Double = (this as Json.Num).raw.toDouble()
+fun Any?.bool(): Boolean? = this as Boolean?
+fun Any?.strings(): List<String> = (this as? List<*>)?.map { it as String } ?: emptyList()
