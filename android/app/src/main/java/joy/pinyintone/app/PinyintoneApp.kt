@@ -3,9 +3,11 @@ package joy.pinyintone.app
 import android.app.Application
 import android.content.Context
 import android.content.SharedPreferences
+import joy.pinyintone.app.account.AccountRepository
 import joy.pinyintone.app.data.AppDatabase
 import joy.pinyintone.app.data.PrefsPracticeStore
 import joy.pinyintone.app.data.RoomRecordSink
+import joy.pinyintone.app.net.ApiClient
 import joy.pinyintone.app.update.UpdateChecker
 import joy.pinyintone.core.corpus.Corpus
 import joy.pinyintone.core.practice.RecordContext
@@ -34,11 +36,20 @@ class PinyintoneApp : Application() {
     /** 启动时查一次新版本（失败静默） */
     val updates by lazy { UpdateChecker(practiceStore, appScope) }
 
-    val recordSink by lazy { RoomRecordSink(database.records(), appScope) }
+    /** 后端接口。正式包固定是线上地址；本地验证用 -Ppt.apiBaseUrl 另打一份 */
+    val api by lazy { ApiClient(BuildConfig.API_BASE_URL) }
+
+    /** 本机登录的账号（邮箱验证码或 Google）。没登录时为空，先出语言选择与登录页 */
+    val accounts by lazy { AccountRepository(prefs, api, deviceID) }
+
+    /** 练习记录落库：每条记下产生它的账号 */
+    val recordSink by lazy {
+        RoomRecordSink(database, appScope, accountKey = { accounts.current?.accountKey }, onSaved = {})
+    }
 
     /**
-     * 写进旧业务表 `deviceID` 的本机编号（每次安装一个）。只用于旧表兼容，
-     * **不是研究身份**——研究身份按账号（CLAUDE.md 禁令 22），登录做好后另接。
+     * 写进旧业务表 `deviceID` 的本机编号（每次安装一个）。只用于旧表兼容与纳入请求，
+     * **不是研究身份**——研究身份按账号（CLAUDE.md 禁令 22）。
      */
     val deviceID: String by lazy {
         prefs.getString(KEY_DEVICE_ID, null) ?: UUID.randomUUID().toString().also {

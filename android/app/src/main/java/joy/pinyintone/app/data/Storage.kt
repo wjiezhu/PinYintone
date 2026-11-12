@@ -12,7 +12,14 @@ import androidx.room.Room
 import androidx.room.RoomDatabase
 import androidx.room.migration.Migration
 import androidx.sqlite.db.SupportSQLiteDatabase
+import joy.pinyintone.core.json.Json
+import joy.pinyintone.core.json.toJson
+import joy.pinyintone.core.practice.AspirationRecord
+import joy.pinyintone.core.practice.AspirationRecordSink
+import joy.pinyintone.core.practice.AspirationSession
 import joy.pinyintone.core.practice.FeedbackStyle
+import joy.pinyintone.core.practice.FreeTextRecord
+import joy.pinyintone.core.practice.FreeTextRecordSink
 import joy.pinyintone.core.practice.PracticeStore
 import joy.pinyintone.core.practice.RecordSink
 import joy.pinyintone.core.practice.TrainingRecord
@@ -20,8 +27,10 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 
 /**
- * 声调记录（普通练习与自测）。列与 iOS 上报的 `TrainingSessionDTO` 一一对应，
- * 外加 `synced`（本阶段不做上传，恒为 false，等上传做好后由同步逻辑置位）。
+ * 声调记录（普通练习与自测）。列与 iOS 上报的 `TrainingSessionDTO` 一一对应，外加两列本机状态：
+ * - `synced`：是否已送达后端。失败保持 false，下次启动 / 回到前台重试。
+ * - `accountKey`：这条记录是哪个账号产生的。**上传只传当前登录账号自己的记录**——
+ *   登录之前产生的（NULL）永远不传，也不会算到后来登录的人名下。
  */
 @Entity(tableName = "training_records")
 data class TrainingRecordEntity(
@@ -53,6 +62,8 @@ data class TrainingRecordEntity(
     val pitchSpanSemitones: Double? = null,
     /** v8 起："android"。数据库版本 1 的旧行由迁移补成 "android"（本端只会产生本端的记录） */
     val platform: String = "android",
+    /** 产生这条记录的账号（本机键）；登录功能上线之前的记录为 null，不上传 */
+    val accountKey: String? = null,
 ) {
     fun toRecord() = TrainingRecord(
         id, deviceID, classCode, role, groupAssignment, lexemeID, dtwScore, grade, attemptNumber,
@@ -63,12 +74,12 @@ data class TrainingRecordEntity(
     )
 
     companion object {
-        fun of(r: TrainingRecord) = TrainingRecordEntity(
+        fun of(r: TrainingRecord, accountKey: String?) = TrainingRecordEntity(
             r.id, r.deviceID, r.classCode, r.role, r.groupAssignment, r.lexemeID, r.dtwScore, r.grade,
             r.attemptNumber, r.timestampMillis, r.referenceType, r.voicedFrameCount, r.qualityFlag,
             r.referenceSwitchedDuringAttempt, r.phase, r.wordSetID, r.presentationOrder,
             r.assessmentSetVersion, r.feedbackMode, r.resultStatus, r.failureReason, r.schemaVersion,
-            r.appVersion, r.synced, r.pitchSpanSemitones, r.platform,
+            r.appVersion, r.synced, r.pitchSpanSemitones, r.platform, accountKey,
         )
     }
 }
@@ -78,9 +89,21 @@ interface TrainingRecordDao {
     @Insert
     suspend fun insert(record: TrainingRecordEntity)
 
-    /** 待上传（上传逻辑以后接；失败保持 false，下次启动重试） */
-    @Query("SELECT * FROM training_records WHERE synced = 0 ORDER BY timestampMillis")
-    suspend fun unsynced(): List<TrainingRecordEntity>
+    /** 当前账号待上传的记录（失败保持 false，下次启动 / 回到前台重试） */
+    @Query("SELECT * FROM training_records WHERE synced = 0 AND accountKey = :accountKey ORDER BY timestampMillis")
+    suspend fun unsynced(accountKey: String): List<TrainingRecordEntity>
+
+    /** 学习记录页：当前账号在本机的全部声调记录，新的在前 */
+    @Query("SELECT * FROM training_records WHERE accountKey = :accountKey ORDER BY timestampMillis DESC")
+    suspend fun history(accountKey: String): List<TrainingRecordEntity>
+
+    /** 首页「继续练习」：当前账号最近一次**实际练过**的词（技术失败不算练过） */
+    @Query("SELECT * FROM training_records WHERE accountKey = :accountKey AND phase = 'training' " +
+        "AND resultStatus != 'technical_retry' ORDER BY timestampMillis DESC LIMIT 1")
+    suspend fun lastPracticed(accountKey: String): TrainingRecordEntity?
+
+    @Query("DELETE FROM training_records WHERE accountKey = :accountKey")
+    suspend fun deleteForAccount(accountKey: String)
 
     @Query("UPDATE training_records SET synced = 1 WHERE id IN (:ids)")
     suspend fun markSynced(ids: List<String>)
@@ -98,9 +121,113 @@ data class LatestAttempt(
     val timestampMillis: Long,
 )
 
-@Database(entities = [TrainingRecordEntity::class], version = 2, exportSchema = false)
+/** 送气记录。列与 iOS 上报的 `AspirationAttemptDTO` 一一对应，外加 `synced` 与 `accountKey` */
+@Entity(tableName = "aspiration_records")
+data class AspirationRecordEntity(
+    @PrimaryKey val id: String,
+    val deviceID: String,
+    val classCode: String?,
+    val role: String,
+    val targetWord: String,
+    val triggerRate: Double,
+    val passed: Boolean,
+    val timestampMillis: Long,
+    val phase: String?,
+    val schemaVersion: Int,
+    val appVersion: String,
+    val platform: String,
+    val synced: Boolean,
+    val accountKey: String?,
+) {
+    fun toRecord() = AspirationRecord(id, deviceID, classCode, role, targetWord, triggerRate, passed,
+                                      timestampMillis, phase, schemaVersion, appVersion, platform, synced)
+
+    companion object {
+        fun of(r: AspirationRecord, accountKey: String?) = AspirationRecordEntity(
+            r.id, r.deviceID, r.classCode, r.role, r.targetWord, r.triggerRate, r.passed, r.timestampMillis,
+            r.phase, r.schemaVersion, r.appVersion, r.platform, r.synced, accountKey)
+    }
+}
+
+/**
+ * 自由文本记录。列与 iOS 上报的 `FreeTextRecordDTO` 一一对应，外加 `synced` 与 `accountKey`。
+ * 声调序列与 F0 轨迹存成 JSON 文本。
+ */
+@Entity(tableName = "freetext_records")
+data class FreeTextRecordEntity(
+    @PrimaryKey val id: String,
+    val deviceID: String,
+    val classCode: String?,
+    val role: String,
+    val originalText: String,
+    val tokenizedWord: String,
+    val pinyin: String,
+    val toneSequenceJson: String,
+    val f0TrackJson: String,
+    val duration: Double,
+    val timestampMillis: Long,
+    val phase: String?,
+    val schemaVersion: Int,
+    val appVersion: String,
+    val platform: String,
+    val synced: Boolean,
+    val accountKey: String?,
+) {
+    fun toRecord() = FreeTextRecord(
+        id, deviceID, classCode, role, originalText, tokenizedWord, pinyin,
+        (Json.parse(toneSequenceJson) as List<*>).map { (it as Json.Num).toInt() },
+        (Json.parse(f0TrackJson) as List<*>).let { l -> FloatArray(l.size) { (l[it] as Json.Num).toFloat() } },
+        duration, timestampMillis, phase, schemaVersion, appVersion, platform, synced)
+
+    companion object {
+        fun of(r: FreeTextRecord, accountKey: String?) = FreeTextRecordEntity(
+            r.id, r.deviceID, r.classCode, r.role, r.originalText, r.tokenizedWord, r.pinyin,
+            toJson(r.toneSequence), toJson(r.f0Track), r.duration, r.timestampMillis, r.phase,
+            r.schemaVersion, r.appVersion, r.platform, r.synced, accountKey)
+    }
+}
+
+@Dao
+interface AspirationRecordDao {
+    @Insert
+    suspend fun insert(record: AspirationRecordEntity)
+
+    @Query("SELECT * FROM aspiration_records WHERE synced = 0 AND accountKey = :accountKey ORDER BY timestampMillis")
+    suspend fun unsynced(accountKey: String): List<AspirationRecordEntity>
+
+    @Query("UPDATE aspiration_records SET synced = 1 WHERE id IN (:ids)")
+    suspend fun markSynced(ids: List<String>)
+
+    @Query("DELETE FROM aspiration_records WHERE accountKey = :accountKey")
+    suspend fun deleteForAccount(accountKey: String)
+}
+
+@Dao
+interface FreeTextRecordDao {
+    @Insert
+    suspend fun insert(record: FreeTextRecordEntity)
+
+    @Query("SELECT * FROM freetext_records WHERE synced = 0 AND accountKey = :accountKey ORDER BY timestampMillis")
+    suspend fun unsynced(accountKey: String): List<FreeTextRecordEntity>
+
+    @Query("SELECT * FROM freetext_records WHERE accountKey = :accountKey ORDER BY timestampMillis DESC")
+    suspend fun history(accountKey: String): List<FreeTextRecordEntity>
+
+    @Query("UPDATE freetext_records SET synced = 1 WHERE id IN (:ids)")
+    suspend fun markSynced(ids: List<String>)
+
+    @Query("DELETE FROM freetext_records WHERE accountKey = :accountKey")
+    suspend fun deleteForAccount(accountKey: String)
+}
+
+@Database(
+    entities = [TrainingRecordEntity::class, AspirationRecordEntity::class, FreeTextRecordEntity::class],
+    version = 3, exportSchema = false,
+)
 abstract class AppDatabase : RoomDatabase() {
     abstract fun records(): TrainingRecordDao
+    abstract fun aspirations(): AspirationRecordDao
+    abstract fun freeTexts(): FreeTextRecordDao
 
     companion object {
         /**
@@ -114,22 +241,68 @@ abstract class AppDatabase : RoomDatabase() {
             }
         }
 
+        /**
+         * 2 → 3（登录与上传）：声调记录加 `accountKey`；新建送气、自由文本两张表。
+         * 旧行的 `accountKey` 保持 NULL：那是登录功能上线之前在本机产生的，不知道是谁的，**不上传**。
+         */
+        val MIGRATION_2_3 = object : Migration(2, 3) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("ALTER TABLE training_records ADD COLUMN accountKey TEXT")
+                db.execSQL("""CREATE TABLE IF NOT EXISTS aspiration_records (
+                    id TEXT NOT NULL PRIMARY KEY, deviceID TEXT NOT NULL, classCode TEXT, role TEXT NOT NULL,
+                    targetWord TEXT NOT NULL, triggerRate REAL NOT NULL, passed INTEGER NOT NULL,
+                    timestampMillis INTEGER NOT NULL, phase TEXT, schemaVersion INTEGER NOT NULL,
+                    appVersion TEXT NOT NULL, platform TEXT NOT NULL, synced INTEGER NOT NULL, accountKey TEXT)""")
+                db.execSQL("""CREATE TABLE IF NOT EXISTS freetext_records (
+                    id TEXT NOT NULL PRIMARY KEY, deviceID TEXT NOT NULL, classCode TEXT, role TEXT NOT NULL,
+                    originalText TEXT NOT NULL, tokenizedWord TEXT NOT NULL, pinyin TEXT NOT NULL,
+                    toneSequenceJson TEXT NOT NULL, f0TrackJson TEXT NOT NULL, duration REAL NOT NULL,
+                    timestampMillis INTEGER NOT NULL, phase TEXT, schemaVersion INTEGER NOT NULL,
+                    appVersion TEXT NOT NULL, platform TEXT NOT NULL, synced INTEGER NOT NULL, accountKey TEXT)""")
+            }
+        }
+
         fun open(context: Context): AppDatabase =
             Room.databaseBuilder(context, AppDatabase::class.java, "pinyintone.db")
-                .addMigrations(MIGRATION_1_2)
+                .addMigrations(MIGRATION_1_2, MIGRATION_2_3)
                 .build()
     }
 }
 
-/** 记录落库：在应用级作用域里异步写，页面关掉也写得完 */
-class RoomRecordSink(private val dao: TrainingRecordDao, private val scope: CoroutineScope) : RecordSink {
+/**
+ * 记录落库：在应用级作用域里异步写，页面关掉也写得完。每条记录记下产生它的账号；
+ * 写完通知同步（[onSaved]）——练完立刻异步上报，不等下次打开 App。
+ */
+class RoomRecordSink(
+    private val db: AppDatabase,
+    private val scope: CoroutineScope,
+    private val accountKey: () -> String?,
+    private val onSaved: () -> Unit,
+) : RecordSink, AspirationRecordSink, FreeTextRecordSink {
+
     override fun save(record: TrainingRecord) {
-        scope.launch { dao.insert(TrainingRecordEntity.of(record)) }
+        val owner = accountKey()
+        scope.launch { db.records().insert(TrainingRecordEntity.of(record, owner)); onSaved() }
+    }
+
+    override fun save(record: AspirationRecord) {
+        val owner = accountKey()
+        scope.launch { db.aspirations().insert(AspirationRecordEntity.of(record, owner)); onSaved() }
+    }
+
+    override fun save(record: FreeTextRecord) {
+        val owner = accountKey()
+        scope.launch { db.freeTexts().insert(FreeTextRecordEntity.of(record, owner)); onSaved() }
     }
 }
 
 /** 练习位置、按词尝试次数、显示模式偏好、是否问过麦克风权限 */
-class PrefsPracticeStore(private val prefs: SharedPreferences) : PracticeStore {
+class PrefsPracticeStore(private val prefs: SharedPreferences) : PracticeStore, AspirationSession.Cursor {
+
+    /** 送气词表的游标（键名沿用 iOS 的 `pt_corpus_cursor_aspiration`） */
+    override var aspirationCursor: Int
+        get() = prefs.getInt(ASPIRATION_CURSOR, 0)
+        set(value) { prefs.edit().putInt(ASPIRATION_CURSOR, value).apply() }
 
     override fun attempts(lexemeID: String): Int = prefs.getInt(ATTEMPTS + lexemeID, 0)
 
@@ -175,5 +348,6 @@ class PrefsPracticeStore(private val prefs: SharedPreferences) : PracticeStore {
         const val CURSOR = "pt_tone_practice_cursor"
         const val STYLE = "pt_feedback_style"
         const val MIC_ASKED = "mic_permission_requested"
+        const val ASPIRATION_CURSOR = "pt_corpus_cursor_aspiration"
     }
 }

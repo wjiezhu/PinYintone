@@ -4,7 +4,7 @@
     <string name="tts_unavailable">لا يمكن تشغيل النموذج: لا يوجد محرك لتحويل النص إلى كلام على هذا الهاتف. يمكنك مع ذلك التسجيل والحصول على الملاحظات.</string>
     <string name="tts_open_settings">فتح إعدادات تحويل النص إلى كلام</string>
 
-    <!-- 设置、诊断信息、新版本提示（Android 独有） -->
+    <!-- 设置、诊断信息、新版本提示 -->
     <string name="ui_language_code">ar</string>
     <string name="settings_app_version">الإصدار %1$s</string>
     <string name="diag_title">معلومات التشخيص</string>
@@ -46,4 +46,32 @@
     <string name="update_required_body">لم يعد هذا الإصدار مدعومًا. نزّل الإصدار %1$s. يمكنك متابعة التمرين حتى ذلك الحين.</string>
     <string name="update_download">التنزيل عبر المتصفح</string>
     <string name="update_open_failed">تعذّر فتح المتصفح. انسخ هذا العنوان في المتصفح: %1$s</string>
+
+    <!-- 通用 -->
+    <string name="common_back">رجوع</string>
+
+    <!-- 登录（Android 用邮箱验证码或 Google；iOS 是 Sign in with Apple，文字不同） -->
+    <string name="login_title">تسجيل الدخول</string>
+    <string name="login_subtitle">سجّل الدخول لتبدأ التدريب. تُحفظ نتائج تدريبك في حسابك.</string>
+    <string name="login_nickname_label">اسمك (اختياري)</string>
+    <string name="login_email_label">البريد الإلكتروني</string>
+    <string name="login_email_note">سنرسل رمزًا من 6 أرقام إلى هذا العنوان. لا حاجة إلى كلمة مرور.</string>
+    <string name="login_send_code">إرسال الرمز</string>
+    <string name="login_code_sent">أرسلنا رمزًا من 6 أرقام إلى %1$s. الرمز صالح لمدة 10 دقائق. تحقّق من البريد غير المرغوب فيه إذا لم تجده.</string>
+    <string name="login_code_label">الرمز المكوّن من 6 أرقام</string>
+    <string name="login_verify">تسجيل الدخول</string>
+    <string name="login_resend_in">يمكنك طلب رمز جديد بعد %1$d ثانية.</string>
+    <string name="login_resend">إرسال رمز جديد</string>
+    <string name="login_change_email">استخدام بريد إلكتروني آخر</string>
+    <string name="login_google">المتابعة باستخدام Google</string>
+    <string name="login_or_email">أو سجّل الدخول ببريدك الإلكتروني:</string>
+    <string name="login_err_email_invalid">يبدو أن عنوان البريد الإلكتروني غير صحيح. تحقّق منه وحاول مرة أخرى.</string>
+    <string name="login_err_code_invalid">الرمز غير صحيح. تحقّق من البريد واكتب الأرقام الستة من جديد.</string>
+    <string name="login_err_code_expired">لم يعد هذا الرمز صالحًا. اطلب رمزًا جديدًا.</string>
+    <string name="login_err_cooldown">تم إرسال رمز قبل قليل. استخدمه، أو انتظر %1$d ثانية لطلب رمز جديد.</string>
+    <string name="login_err_rate_limited">تم طلب عدد كبير من الرموز. حاول مرة أخرى بعد ساعة.</string>
+    <string name="login_err_send_failed">تعذّر إرسال الرمز الآن. حاول لاحقًا أو أخبر الباحث.</string>
+    <string name="login_err_network">تعذّر الاتصال بالخادم. تحقّق من اتصالك بالإنترنت وحاول مرة أخرى.</string>
+    <string name="login_err_google">لم ينجح تسجيل الدخول عبر Google. حاول مرة أخرى أو سجّل الدخول ببريدك الإلكتروني.</string>
+    <string name="login_err_generic">لم ينجح تسجيل الدخول. حاول مرة أخرى.</string>
 </resources>

@@ -4,7 +4,7 @@
     <string name="tts_unavailable">No se puede reproducir el modelo: este teléfono no tiene ningún motor de texto a voz. Aun así puedes grabar y recibir una respuesta.</string>
     <string name="tts_open_settings">Abrir los ajustes de texto a voz</string>
 
-    <!-- 设置、诊断信息、新版本提示（Android 独有） -->
+    <!-- 设置、诊断信息、新版本提示 -->
     <string name="ui_language_code">es</string>
     <string name="settings_app_version">Versión %1$s</string>
     <string name="diag_title">Información de diagnóstico</string>
@@ -46,4 +46,32 @@
     <string name="update_required_body">Esta versión ya no tiene soporte. Descarga la versión %1$s. Mientras tanto puedes seguir practicando.</string>
     <string name="update_download">Descargar en el navegador</string>
     <string name="update_open_failed">No se pudo abrir ningún navegador. Copia esta dirección en un navegador: %1$s</string>
+
+    <!-- 通用 -->
+    <string name="common_back">Atrás</string>
+
+    <!-- 登录（Android 用邮箱验证码或 Google；iOS 是 Sign in with Apple，文字不同） -->
+    <string name="login_title">Iniciar sesión</string>
+    <string name="login_subtitle">Inicia sesión para empezar a practicar. Tus resultados se guardan en tu cuenta.</string>
+    <string name="login_nickname_label">Tu nombre (opcional)</string>
+    <string name="login_email_label">Correo electrónico</string>
+    <string name="login_email_note">Enviaremos un código de 6 dígitos a esta dirección. No hay contraseña que recordar.</string>
+    <string name="login_send_code">Enviar código</string>
+    <string name="login_code_sent">Hemos enviado un código de 6 dígitos a %1$s. Es válido durante 10 minutos. Mira en la carpeta de correo no deseado si no lo encuentras.</string>
+    <string name="login_code_label">Código de 6 dígitos</string>
+    <string name="login_verify">Iniciar sesión</string>
+    <string name="login_resend_in">Podrás pedir un código nuevo en %1$d s.</string>
+    <string name="login_resend">Enviar un código nuevo</string>
+    <string name="login_change_email">Usar otro correo</string>
+    <string name="login_google">Continuar con Google</string>
+    <string name="login_or_email">O inicia sesión con tu correo electrónico:</string>
+    <string name="login_err_email_invalid">Esta dirección de correo no parece correcta. Revísala y vuelve a intentarlo.</string>
+    <string name="login_err_code_invalid">Ese código no es correcto. Mira el correo y vuelve a escribir los 6 dígitos.</string>
+    <string name="login_err_code_expired">Este código ya no se puede usar. Pide un código nuevo.</string>
+    <string name="login_err_cooldown">Se acaba de enviar un código. Usa ese, o espera %1$d s para pedir uno nuevo.</string>
+    <string name="login_err_rate_limited">Se han pedido demasiados códigos. Vuelve a intentarlo dentro de una hora.</string>
+    <string name="login_err_send_failed">No se ha podido enviar el código ahora. Inténtalo más tarde o avisa al investigador.</string>
+    <string name="login_err_network">No se pudo conectar con el servidor. Comprueba tu conexión a Internet y vuelve a intentarlo.</string>
+    <string name="login_err_google">El inicio de sesión con Google no funcionó. Vuelve a intentarlo o inicia sesión con tu correo.</string>
+    <string name="login_err_generic">El inicio de sesión no funcionó. Vuelve a intentarlo.</string>
 </resources>

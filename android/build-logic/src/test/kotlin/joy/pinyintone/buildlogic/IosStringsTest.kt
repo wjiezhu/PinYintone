@@ -54,14 +54,14 @@ class IosStringsTest {
         }
     }
 
-    /** 真实的 iOS 字符串 + Android 的键名单：能生成、五种语言齐全 */
+    /** 真实的 iOS 字符串 + Android 的键名单：能生成、六种语言齐全 */
     @Test
     fun realLocalizationsConvertCleanly() {
         val dir = File(repo, "PinYintone/Resources/Localizations")
         val sources = IosStrings.LANGUAGES.keys.associateWith { File(dir, "$it.lproj/Localizable.strings").readText() }
         val keys = IosStrings.parseKeys(File(repo, "android/app/ios-strings.keys").readText())
         val out = IosStrings.generate(sources, keys)
-        assertEquals(setOf("values", "values-zh", "values-fr", "values-ar", "values-es"), out.keys)
+        assertEquals(setOf("values", "values-zh", "values-fr", "values-ar", "values-es", "values-it"), out.keys)
         assertTrue(out.getValue("values-zh").contains("<string name=\"stage2_title\">声调练习</string>"))
         assertTrue(out.getValue("values").contains("Word %1\$d of %2\$d"))
         assertTrue(out.getValue("values-es").contains("Palabra %1\$d de %2\$d"))

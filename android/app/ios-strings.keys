@@ -90,3 +90,17 @@ settings_title
 settings_feedback_style
 settings_feedback_style_footer
 common_dismiss
+
+# 首次使用：语言与登录
+onboarding_language_title
+settings_language
+signup_nickname_hint
+signup_languages_label
+lang_darija
+lang_arabic
+lang_french
+lang_english
+lang_spanish
+lang_italian
+lang_amazigh
+lang_other

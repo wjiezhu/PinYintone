@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tts_missing_voice">Non è installata nessuna voce cinese per la sintesi vocale. Scarica una voce cinese (mandarino) nelle impostazioni di sintesi vocale del telefono, poi torna qui.</string>
+    <string name="tts_unavailable">Non è possibile riprodurre il modello: su questo telefono non c\'è nessun motore di sintesi vocale. Puoi comunque registrare e ricevere un riscontro.</string>
+    <string name="tts_open_settings">Apri le impostazioni di sintesi vocale</string>
+
+    <!-- 设置、诊断信息、新版本提示 -->
+    <string name="ui_language_code">it</string>
+    <string name="settings_app_version">Versione %1$s</string>
+    <string name="diag_title">Informazioni di diagnostica</string>
+    <string name="diag_intro">Informazioni tecniche su questo telefono e sull\'app. Se qualcosa non funziona, copiale e inviale al ricercatore. Non contengono registrazioni, contenuti degli esercizi né informazioni personali.</string>
+    <string name="diag_app_version">Versione dell\'app</string>
+    <string name="diag_device">Produttore e modello</string>
+    <string name="diag_android">Versione di Android</string>
+    <string name="diag_sample_rate">Frequenza di campionamento della registrazione</string>
+    <string name="diag_resampled">Convertito a 16 kHz</string>
+    <string name="diag_audio_source">Sorgente audio</string>
+    <string name="diag_last_voiced">Ultima registrazione: frame con voce</string>
+    <string name="diag_last_status">Ultima registrazione: risultato</string>
+    <string name="diag_chinese_tts">Voce cinese (ascolta il modello)</string>
+    <string name="diag_ui_language">Lingua dell\'app</string>
+    <string name="diag_font_scale">Dimensione del testo</string>
+    <string name="diag_not_yet">Ancora nessuna registrazione</string>
+    <string name="diag_yes">Sì</string>
+    <string name="diag_no">No</string>
+    <string name="diag_status_valid">Valido</string>
+    <string name="diag_status_flagged">Valido (qualità da verificare)</string>
+    <string name="diag_status_retry">Errore tecnico: %1$s</string>
+    <string name="diag_reason_insufficient_voiced_frames">nessuna voce rilevata</string>
+    <string name="diag_reason_permission_denied">microfono non consentito</string>
+    <string name="diag_reason_recording_interrupted">registrazione interrotta</string>
+    <string name="diag_reason_low_signal_quality">segnale troppo debole</string>
+    <string name="diag_reason_analysis_error">errore di analisi</string>
+    <string name="diag_tts_ready">Disponibile</string>
+    <string name="diag_tts_missing">Nessuna voce cinese installata</string>
+    <string name="diag_tts_unavailable">Nessun motore di sintesi vocale</string>
+    <string name="diag_tts_checking">Verifica in corso…</string>
+    <string name="diag_copy">Copia</string>
+    <string name="diag_copied">Copiato. Incollalo in un messaggio per il ricercatore.</string>
+    <string name="diag_share">Invia…</string>
+    <string name="diag_share_chooser">Invia le informazioni di diagnostica</string>
+    <string name="diag_copy_note">Viene copiato il testo tecnico qui sotto, in inglese, perché il ricercatore possa leggerlo.</string>
+    <string name="update_available_title">Nuova versione %1$s disponibile</string>
+    <string name="update_available_body">Puoi continuare a esercitarti e aggiornare più tardi.</string>
+    <string name="update_required_title">Aggiorna l\'app</string>
+    <string name="update_required_body">Questa versione non è più supportata. Scarica la versione %1$s. Nel frattempo puoi continuare a esercitarti.</string>
+    <string name="update_download">Scarica nel browser</string>
+    <string name="update_open_failed">Impossibile aprire un browser. Copia questo indirizzo in un browser: %1$s</string>
+
+    <!-- 通用 -->
+    <string name="common_back">Indietro</string>
+
+    <!-- 登录（Android 用邮箱验证码或 Google；iOS 是 Sign in with Apple，文字不同） -->
+    <string name="login_title">Accedi</string>
+    <string name="login_subtitle">Accedi per iniziare a esercitarti. I tuoi risultati vengono salvati nel tuo account.</string>
+    <string name="login_nickname_label">Il tuo nome (facoltativo)</string>
+    <string name="login_email_label">Indirizzo e-mail</string>
+    <string name="login_email_note">Invieremo un codice di 6 cifre a questo indirizzo. Nessuna password da ricordare.</string>
+    <string name="login_send_code">Invia codice</string>
+    <string name="login_code_sent">Abbiamo inviato un codice di 6 cifre a %1$s. È valido per 10 minuti. Controlla la posta indesiderata se non lo trovi.</string>
+    <string name="login_code_label">Codice di 6 cifre</string>
+    <string name="login_verify">Accedi</string>
+    <string name="login_resend_in">Potrai chiedere un nuovo codice tra %1$d s.</string>
+    <string name="login_resend">Invia un nuovo codice</string>
+    <string name="login_change_email">Usa un\'altra e-mail</string>
+    <string name="login_google">Continua con Google</string>
+    <string name="login_or_email">Oppure accedi con il tuo indirizzo e-mail:</string>
+    <string name="login_err_email_invalid">Questo indirizzo e-mail non sembra corretto. Controllalo e riprova.</string>
+    <string name="login_err_code_invalid">Il codice non è corretto. Controlla l\'e-mail e inserisci di nuovo le 6 cifre.</string>
+    <string name="login_err_code_expired">Questo codice non è più utilizzabile. Richiedi un nuovo codice.</string>
+    <string name="login_err_cooldown">Un codice è appena stato inviato. Usa quello, oppure attendi %1$d s per chiederne uno nuovo.</string>
+    <string name="login_err_rate_limited">Sono stati richiesti troppi codici. Riprova tra un\'ora.</string>
+    <string name="login_err_send_failed">Non è stato possibile inviare il codice in questo momento. Riprova più tardi o avvisa il ricercatore.</string>
+    <string name="login_err_network">Impossibile raggiungere il server. Controlla la connessione a Internet e riprova.</string>
+    <string name="login_err_google">L\'accesso con Google non è riuscito. Riprova oppure accedi con il tuo indirizzo e-mail.</string>
+    <string name="login_err_generic">L\'accesso non è riuscito. Riprova.</string>
+</resources>

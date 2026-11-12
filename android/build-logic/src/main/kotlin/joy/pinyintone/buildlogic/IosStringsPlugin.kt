@@ -42,13 +42,23 @@ abstract class GenerateIosStringsTask : DefaultTask() {
 }
 
 /**
- * 把两端共用的语料（`PinYintone/Resources/Corpus/lexemes.json`）复制进 App 的 assets。
- * 构建时复制，仓库里不另存一份——改语料只改 iOS 那一份，两端同时生效。
+ * 把两端共用的只读材料复制进 App 的 assets：语料（`Corpus/lexemes.json`）、研究词表
+ * （`Corpus/research_lexicon.json`）、问卷定义与问卷界面文案（`Surveys/` 下的 JSON）。
+ * 构建时复制，仓库里不另存一份——改材料只改 iOS 那一份，两端同时生效；
+ * 研究配置绑定的词表与问卷版本因此两端天然一致。
  */
 abstract class CopySharedCorpusTask : DefaultTask() {
     @get:InputFile
     @get:PathSensitive(PathSensitivity.RELATIVE)
     abstract val lexemesFile: RegularFileProperty
+
+    @get:InputFile
+    @get:PathSensitive(PathSensitivity.RELATIVE)
+    abstract val researchLexiconFile: RegularFileProperty
+
+    @get:InputDirectory
+    @get:PathSensitive(PathSensitivity.RELATIVE)
+    abstract val surveysDir: DirectoryProperty
 
     @get:OutputDirectory
     abstract val outputDir: DirectoryProperty
@@ -59,6 +69,10 @@ abstract class CopySharedCorpusTask : DefaultTask() {
         out.deleteRecursively()
         out.mkdirs()
         lexemesFile.get().asFile.copyTo(File(out, "lexemes.json"))
+        researchLexiconFile.get().asFile.copyTo(File(out, "research_lexicon.json"))
+        val surveys = File(out, "surveys").apply { mkdirs() }
+        surveysDir.get().asFile.listFiles { f -> f.extension == "json" }.orEmpty().sortedBy { it.name }
+            .forEach { it.copyTo(File(surveys, it.name)) }
     }
 }
 
@@ -73,8 +87,11 @@ class IosStringsPlugin : Plugin<Project> {
         }
         project.tasks.register("copySharedCorpus", CopySharedCorpusTask::class.java) {
             it.group = "pinyintone"
-            it.description = "把两端共用的 lexemes.json 复制进 assets"
-            it.lexemesFile.set(project.rootProject.layout.projectDirectory.file("../PinYintone/Resources/Corpus/lexemes.json"))
+            it.description = "把两端共用的语料、研究词表与问卷定义复制进 assets"
+            val resources = project.rootProject.layout.projectDirectory.dir("../PinYintone/Resources")
+            it.lexemesFile.set(resources.file("Corpus/lexemes.json"))
+            it.researchLexiconFile.set(resources.file("Corpus/research_lexicon.json"))
+            it.surveysDir.set(resources.dir("Surveys"))
             it.outputDir.set(project.layout.buildDirectory.dir("generated/sharedCorpus/assets"))
         }
     }

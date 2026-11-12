@@ -4,7 +4,7 @@
     <string name="tts_unavailable">无法播放示范：这台手机没有可用的文字转语音引擎。录音和反馈不受影响。</string>
     <string name="tts_open_settings">打开文字转语音设置</string>
 
-    <!-- 设置、诊断信息、新版本提示（Android 独有） -->
+    <!-- 设置、诊断信息、新版本提示 -->
     <string name="ui_language_code">zh</string>
     <string name="settings_app_version">版本 %1$s</string>
     <string name="diag_title">诊断信息</string>
@@ -46,4 +46,32 @@
     <string name="update_required_body">这个版本已停止支持，请下载 %1$s 版。更新之前仍可以继续练习。</string>
     <string name="update_download">在浏览器中下载</string>
     <string name="update_open_failed">打不开浏览器。请把这个地址复制到浏览器里：%1$s</string>
+
+    <!-- 通用 -->
+    <string name="common_back">返回</string>
+
+    <!-- 登录（Android 用邮箱验证码或 Google；iOS 是 Sign in with Apple，文字不同） -->
+    <string name="login_title">登录</string>
+    <string name="login_subtitle">登录后开始练习。练习结果会保存在你的账号下。</string>
+    <string name="login_nickname_label">你的名字（可以不填）</string>
+    <string name="login_email_label">邮箱地址</string>
+    <string name="login_email_note">我们会把 6 位验证码发到这个邮箱，不需要记密码。</string>
+    <string name="login_send_code">发送验证码</string>
+    <string name="login_code_sent">验证码已发到 %1$s，10 分钟内有效。找不到的话看看垃圾邮件箱。</string>
+    <string name="login_code_label">6 位验证码</string>
+    <string name="login_verify">登录</string>
+    <string name="login_resend_in">%1$d 秒后可以重新发送。</string>
+    <string name="login_resend">重新发送验证码</string>
+    <string name="login_change_email">换一个邮箱</string>
+    <string name="login_google">用 Google 账号登录</string>
+    <string name="login_or_email">或者用邮箱登录：</string>
+    <string name="login_err_email_invalid">邮箱地址好像不对，请检查后再试。</string>
+    <string name="login_err_code_invalid">验证码不对。请对照邮件重新输入 6 位数字。</string>
+    <string name="login_err_code_expired">这个验证码已经不能用了，请重新发送验证码。</string>
+    <string name="login_err_cooldown">刚刚已经发过验证码了。请用那一个，或者等 %1$d 秒后再重新发送。</string>
+    <string name="login_err_rate_limited">请求验证码的次数太多了，请一小时后再试。</string>
+    <string name="login_err_send_failed">验证码暂时发不出去。请稍后再试，或告诉研究者。</string>
+    <string name="login_err_network">连不上服务器。请检查网络后再试。</string>
+    <string name="login_err_google">Google 登录没有成功。请再试一次，或改用邮箱登录。</string>
+    <string name="login_err_generic">登录没有成功，请再试一次。</string>
 </resources>
