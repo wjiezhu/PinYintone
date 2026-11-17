@@ -64,8 +64,8 @@ android {
         // API 26 = Android 8。ICU 拼音 / 分词（自由文本关卡）只在 API 29+ 启用
         minSdk = 26
         targetSdk = 35
-        versionCode = 2
-        versionName = "0.2.0"
+        versionCode = 3
+        versionName = "0.2.1"
 
         val apiBaseUrl = apiBaseUrlOverride ?: productionApiBaseUrl
         buildConfigField("String", "API_BASE_URL", "\"$apiBaseUrl\"")
