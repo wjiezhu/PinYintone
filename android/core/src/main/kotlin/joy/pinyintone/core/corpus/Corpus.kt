@@ -88,13 +88,23 @@ class Corpus(val lexemes: List<Lexeme>) {
          * `CorpusTest` 直接解析那个 Swift 文件比对，改一边另一边会红。
          */
         val TONE_ORDER = listOf(
-            "yisheng", "canjia",
-            "xiuxi", "qingchu",
-            "xiangxin",
-            "heshui", "shenti", "jingli",
-            "zaocan",
-            "ziji",
-            "xianzai", "dianshi", "sushe", "hanzi",
+            "yisheng", "jintian", "feiji", "gongsi",
+            "zhongguo", "feichang", "jinnian", "jiaren",
+            "shenti", "zhongwu", "jichang", "shangchang",
+            "gaoxing", "gongzuo", "shangdian", "yiyuan",
+            "mingtian", "zuotian", "shijian", "fangjian",
+            "tongxue", "xuexi", "mingnian", "lanqiu",
+            "niunai", "pingguo", "youyong", "menkou",
+            "xuexiao", "yanse", "hongse", "menpiao",
+            "laoshi", "shouji", "huoche", "yijing",
+            "nver", "qichuang", "xiaoshi", "lvyou",
+            "shuiguo", "shoubiao", "keyi", "suoyi",
+            "mifan", "zaofan", "zhunbei", "jiudian",
+            "mianbao", "shangban", "xiaban", "dajia",
+            "wenti", "daxue", "shangxue", "waiguo",
+            "diannao", "dianying", "hanyu", "ziji",
+            "xianzai", "dianshi", "hanzi", "yundong",
+            "xiuxi",
         )
 
         fun parse(json: String): Corpus = Corpus(Json.parse(json).list().mapNotNull { raw ->

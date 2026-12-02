@@ -40,20 +40,18 @@ final class ResearchLexiconTests: XCTestCase {
         XCTAssertEqual(ids.count, Set(ids).count)
     }
 
-    /// lex-2026.10 的 20 词由研究者 2026-10-14 确认，扩充后仍是已核对，版本编号也没有变。
-    /// 2026-11-18 扩充、11-19 配平后的 150 个新词还没有逐词核对：词表版本带 draft（服务端因此不会冻结成正式配置），
-    /// 新词不得标成已核对——**核对只能由研究者本人做**。
+    /// lex-2026.12-draft（2026-12-02）：只用《HSK考试大纲》（2025）一、二级词。
+    /// 旧词表里仍在新范围、内容没变的词沿用原版本编号与核对状态；其中研究者 2026-10-14 核对过的 10 个保持已核对，
+    /// 其余词还没有逐词核对：词表版本带 draft（服务端因此不会冻结成正式配置），新词不得标成已核对——**核对只能由研究者本人做**。
     func testOnlyResearcherReviewedWordsAreApproved() {
-        XCTAssertEqual(ResearchLexicon.lexiconVersion, "lex-2026.11-draft")
-        let reviewed: Set<String> = ["paobu", "bangzhu", "tingdong", "dengdai", "kaoshi", "gaosu",
-                                     "xianzai", "dianshi", "sushe", "hanzi", "heshui", "shenti", "jingli",
-                                     "yisheng", "qingchu", "xiuxi", "ziji", "canjia", "zaocan", "xiangxin"]
+        XCTAssertEqual(ResearchLexicon.lexiconVersion, "lex-2026.12-draft")
+        let reviewed: Set<String> = ["dianshi", "gaosu", "hanzi", "kaoshi", "paobu", "shenti", "xianzai", "xiuxi", "yisheng", "ziji"]
         for lex in CorpusLoader.shared.loadLexemes() {
             XCTAssertEqual(ResearchLexicon.isApproved(lex.id), reviewed.contains(lex.id),
                            "\(lex.hanzi)(\(lex.id)) 的核对状态不对")
         }
         XCTAssertEqual(ResearchLexicon.versionID(for: "paobu"), "c5184b45-4e86-4d92-9aae-d4dc67f2dfb1",
                        "已冻结词条的版本编号不得变")
-        XCTAssertEqual(ResearchLexicon.versionID(for: "xiangxin"), "e234b115-95fb-493f-b3d1-5dc882db1a1d")
+        XCTAssertEqual(ResearchLexicon.versionID(for: "yisheng"), "bb25b3d5-6be2-4ddb-b6e7-868f6c01d1ce")
     }
 }

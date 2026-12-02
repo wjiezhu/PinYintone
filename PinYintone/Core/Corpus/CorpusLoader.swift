@@ -23,18 +23,30 @@ final class CorpusLoader {
     private let lexemes: [Lexeme]
     private var cursors: [LexemeCategory: Int] = [:]
 
+    /// 选词列表里的排列：按 16 种声调组合依次列出，最后是 1+轻声（lex-2026.12-draft）。
+    /// 2026-11-19 起练习随机出词，这个顺序不再决定练习的先后。以下为旧注释，留作历史说明：
     /// 关卡 2 固定词序（由易到难）。两组学习者按同一顺序推进。
     /// 依据：1+1 平调基准 → 轻声 → 单向调 → 调域跨度大的 1+3 →
     /// 先降后升的 3+1 / 4+3 → 全去声 4+4（最难，放最后避免开局劝退）。
     /// 未列入的 tone 词条按 JSON 原序追加在后，便于后续扩充语料。
     private static let toneOrder: [String] = [
-        "yisheng", "canjia",              // 1+1 基准平调
-        "xiuxi", "qingchu",               // 1+5 轻声
-        "xiangxin",                       // 1+4
-        "heshui", "shenti", "jingli",     // 1+3 调域跨度
-        "zaocan",                         // 3+1
-        "ziji",                           // 4+3
-        "xianzai", "dianshi", "sushe", "hanzi",  // 4+4 全去声（最难）
+        "yisheng", "jintian", "feiji", "gongsi",  // 1+1 声调组合
+        "zhongguo", "feichang", "jinnian", "jiaren",  // 1+2 声调组合
+        "shenti", "zhongwu", "jichang", "shangchang",  // 1+3 声调组合
+        "gaoxing", "gongzuo", "shangdian", "yiyuan",  // 1+4 声调组合
+        "mingtian", "zuotian", "shijian", "fangjian",  // 2+1 声调组合
+        "tongxue", "xuexi", "mingnian", "lanqiu",  // 2+2 声调组合
+        "niunai", "pingguo", "youyong", "menkou",  // 2+3 声调组合
+        "xuexiao", "yanse", "hongse", "menpiao",  // 2+4 声调组合
+        "laoshi", "shouji", "huoche", "yijing",  // 3+1 声调组合
+        "nver", "qichuang", "xiaoshi", "lvyou",  // 3+2 声调组合
+        "shuiguo", "shoubiao", "keyi", "suoyi",  // 3+3 声调组合
+        "mifan", "zaofan", "zhunbei", "jiudian",  // 3+4 声调组合
+        "mianbao", "shangban", "xiaban", "dajia",  // 4+1 声调组合
+        "wenti", "daxue", "shangxue", "waiguo",  // 4+2 声调组合
+        "diannao", "dianying", "hanyu", "ziji",  // 4+3 声调组合
+        "xianzai", "dianshi", "hanzi", "yundong",  // 4+4 声调组合
+        "xiuxi",  // 1+轻声
     ]
 
     private init() {
@@ -106,6 +118,30 @@ final class CorpusLoader {
 
     /// 前测 / 后测使用的固定测试词集
     func assessmentPool() -> [Lexeme] { tonePool(wordSet: .assessment) }
+
+    /// 已退出练习的旧词（lex-2026.10 / lex-2026.11-draft 有、lex-2026.12-draft 没有）。
+    /// 只用于学习记录页把旧记录的编号显示成汉字，**不参与出题**。
+    static let retiredHanzi: [String: String] = [
+        "bangzhu": "帮助", "tingdong": "听懂", "dengdai": "等待", "pijiu": "啤酒", "pixie": "皮鞋", "baozhi": "报纸",
+        "bingxiang": "冰箱", "banfa": "办法", "bianhua": "变化", "taiyang": "太阳", "tigao": "提高", "tongyi": "同意",
+        "tebie": "特别", "diyi": "第一", "dongwu": "动物", "dangran": "当然", "duanlian": "锻炼", "keneng": "可能",
+        "kuaile": "快乐", "kanjian": "看见", "kongtiao": "空调", "ganjing": "干净", "gongjin": "公斤", "ganmao": "感冒",
+        "guanxin": "关心", "cidian": "词典", "caidan": "菜单", "zuijin": "最近", "zuoye": "作业", "changge": "唱歌",
+        "chengshi": "城市", "zhaogu": "照顾", "zhengzai": "正在", "qiguai": "奇怪", "qingjia": "请假", "jijie": "季节",
+        "pashan": "爬山", "paidui": "排队", "guowai": "国外", "canguan": "参观", "congxiao": "从小", "cuowu": "错误",
+        "caise": "彩色", "zengjia": "增加", "ziyou": "自由", "zoulu": "走路", "zidian": "字典", "chifan": "吃饭",
+        "chenshan": "衬衫", "chidao": "迟到", "zhuyao": "主要", "zhoumo": "周末", "qifei": "起飞", "qishi": "其实",
+        "qiche": "汽车", "qiutian": "秋天", "jihui": "机会", "jiehun": "结婚", "jiejue": "解决", "jianmian": "见面",
+        "sushe": "宿舍", "heshui": "喝水", "jingli": "经理", "qingchu": "清楚", "canjia": "参加", "zaocan": "早餐",
+        "xiangxin": "相信", "xiangjiao": "香蕉", "huanying": "欢迎", "gongyuan": "公园", "xinwen": "新闻",
+        "turan": "突然", "qianbi": "铅笔", "heiban": "黑板", "shengri": "生日", "guojia": "国家", "nianqing": "年轻",
+        "yinhang": "银行", "huida": "回答", "liuxue": "留学", "nianji": "年级", "meiyou": "没有", "ruguo": "如果",
+        "erqie": "而且", "rongyi": "容易", "wenhua": "文化", "ranhou": "然后", "jiemu": "节目", "beijing": "北京",
+        "haochi": "好吃", "yiqian": "以前", "youming": "有名", "xizao": "洗澡", "liaojie": "了解", "bisai": "比赛",
+        "liwu": "礼物", "nuli": "努力", "manyi": "满意", "dangao": "蛋糕", "jiankang": "健康", "renzhen": "认真",
+        "fangxin": "放心", "miantiao": "面条", "lianxi": "练习", "ditu": "地图", "fuxi": "复习", "xiawu": "下午",
+        "zaijian": "再见",
+    ]
 
     /// 按 id 查找
     func lexeme(id: String) -> Lexeme? {

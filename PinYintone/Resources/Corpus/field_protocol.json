@@ -1,8 +1,24 @@
 {
-  "protocolVersion": "field-1.0",
+  "protocolVersion": "field-1.1",
   "status": "draft",
-  "note": "现场实测：前测（无反馈）→ 训练（有反馈）→ 后测（无反馈，与前测同一组词）。测试词与训练词不重叠。草稿由开发方按声调组合拆分，待研究者审定；审定记录在 backend/research_materials_approval.json，不在本文件里改状态。",
-  "testWords": ["hanzi", "heshui", "canjia", "xiuxi", "xiangxin", "zaocan"],
-  "trainingWords": ["xianzai", "dianshi", "sushe", "shenti", "jingli", "yisheng", "qingchu", "ziji"],
+  "note": "现场实测：前测（无反馈）→ 训练（有反馈）→ 后测（无反馈，与前测同一组词）。测试词与训练词不重叠。field-1.1（2026-12-02）随 lex-2026.12-draft 改用《HSK考试大纲》（2025）一、二级词：测试词含 2+2、3+2、2+3、1+3、4+2、4+4，训练词为两个训练词集中的 8 个。草稿，待研究者审定；审定记录在 backend/research_materials_approval.json，不在本文件里改状态。",
+  "testWords": [
+    "hanzi",
+    "xuexi",
+    "nver",
+    "zhongwu",
+    "niunai",
+    "wenti"
+  ],
+  "trainingWords": [
+    "xianzai",
+    "dianshi",
+    "shenti",
+    "jichang",
+    "yisheng",
+    "jintian",
+    "ziji",
+    "diannao"
+  ],
   "trainingValidAttemptsPerWord": 3
 }

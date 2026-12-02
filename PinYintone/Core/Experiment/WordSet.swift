@@ -25,5 +25,6 @@ nonisolated enum WordSet: String, Codable, CaseIterable {
 nonisolated enum AssessmentSet {
     /// 测试词集版本号，随每条记录上报。
     /// **改动测试词集内容必须同时递增该版本号**，否则跨版本的前后测数据不可比。
-    static let version = "assess-v1"
+    /// assess-v2（2026-12-02）：随 lex-2026.12-draft 改为 中午、学习、女儿、汉字
+    static let version = "assess-v2"
 }

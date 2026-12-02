@@ -4,16 +4,15 @@ import XCTest
 final class CorpusLoaderTests: XCTestCase {
 
     func testCorpusLoadsAllWords() {
-        // 验证 lexemes.json 解码成功（捕获 JSON schema 错误）。2026-11-18 由 20 词扩充，11-19 配平后 170 词
-        XCTAssertEqual(CorpusLoader.shared.loadLexemes().count, 170)
+        // 验证 lexemes.json 解码成功（捕获 JSON schema 错误）。
+        // 2026-12-02 起（lex-2026.12-draft）全部取自《HSK考试大纲》（2025）一、二级：声调 65 词、送气 40 词
+        XCTAssertEqual(CorpusLoader.shared.loadLexemes().count, 105)
     }
 
     func testCategorySplit() {
-        XCTAssertEqual(CorpusLoader.shared.lexemes(in: .aspiration).count, 72, "送气关卡 72 词")
-        XCTAssertEqual(CorpusLoader.shared.lexemes(in: .tone).count, 98, "声调关卡 98 词")
+        XCTAssertEqual(CorpusLoader.shared.lexemes(in: .aspiration).count, 40, "送气关卡 40 词")
+        XCTAssertEqual(CorpusLoader.shared.lexemes(in: .tone).count, 65, "声调关卡 65 词")
     }
-
-    // MARK: - 2026-11-18 扩充
 
     func testIDsAndHanziAreUnique() {
         let words = CorpusLoader.shared.loadLexemes()
@@ -21,45 +20,43 @@ final class CorpusLoaderTests: XCTestCase {
         XCTAssertEqual(Set(words.map(\.hanzi)).count, words.count)
     }
 
-    /// 四个声调两两组合的 16 种**各 6 个词**（研究者 2026-11-19 决定配平；扩充前只有 7 种，且没有二声）
+    /// 16 种非轻声组合**各 4 个词**（研究者 2026-12-02 决定只用一、二级词，1+3、2+3 等组合在一、二级里可用的词只有 5–6 个）
     func testAllSixteenToneCombinationsAreCovered() {
         var counts: [String: Int] = [:]
-        for word in CorpusLoader.shared.lexemes(in: .tone) {
+        for word in CorpusLoader.shared.lexemes(in: .tone) where !word.tones.contains(5) {
             counts["\(word.tones[0])+\(word.tones[1])", default: 0] += 1
         }
         for first in 1...4 {
             for second in 1...4 {
-                XCTAssertEqual(counts["\(first)+\(second)"] ?? 0, 6, "\(first)+\(second) 没有配平到 6 个")
+                XCTAssertEqual(counts["\(first)+\(second)"] ?? 0, 4, "\(first)+\(second) 不是 4 个")
             }
         }
     }
 
-    /// 扩充的词都是双音节、不含轻声（研究者 2026-11-18 决定去掉候选里的轻声词），各语言释义齐全
-    func testExpansionWordsAreDisyllabicWithoutNeutralTone() {
-        let original: Set<String> = ["paobu", "bangzhu", "tingdong", "dengdai", "kaoshi", "gaosu",
-                                     "xianzai", "dianshi", "sushe", "hanzi", "heshui", "shenti", "jingli",
-                                     "yisheng", "qingchu", "xiuxi", "ziji", "canjia", "zaocan", "xiangxin"]
-        let added = CorpusLoader.shared.loadLexemes().filter { !original.contains($0.id) }
-        XCTAssertEqual(added.count, 150)
-        for word in added {
+    /// 声调词只有「休息」一个含轻声（研究者 2026-11-18 决定不再收轻声候选词，休息是原有词）
+    func testOnlyXiuxiCarriesNeutralToneAmongToneWords() {
+        let neutral = CorpusLoader.shared.lexemes(in: .tone).filter { $0.tones.contains(5) }.map(\.id)
+        XCTAssertEqual(neutral, ["xiuxi"])
+    }
+
+    /// 全部是双音节词，各语言释义齐全
+    func testWordsAreDisyllabicWithGlosses() {
+        for word in CorpusLoader.shared.loadLexemes() {
             XCTAssertEqual(word.tones.count, 2, word.id)
             XCTAssertEqual(word.hanzi.count, 2, word.id)
             XCTAssertEqual(word.pinyin.split(separator: " ").count, 2, word.id)
-            XCTAssertFalse(word.tones.contains(5), "\(word.id) 含轻声")
-            XCTAssertTrue(word.tones.allSatisfy { (1...4).contains($0) }, word.id)
+            XCTAssertTrue(word.tones.allSatisfy { (1...5).contains($0) }, word.id)
             for gloss in [word.french, word.darija, word.spanish ?? "", word.italian ?? "", word.english ?? ""] {
                 XCTAssertFalse(gloss.isEmpty, "\(word.id) 缺释义")
-            }
-            if word.category == .tone {
-                XCTAssertEqual(word.wordSet, .expansion, "\(word.id) 不得混进旧词集或自测词集")
             }
         }
     }
 
-    /// 送气词都写明考察的声母与方向，声母就是拼音的开头；12 个声母**各 6 个词**（研究者 2026-11-19 决定配平）
+    /// 送气词都写明考察的声母与方向，声母就是拼音的开头；10 个声母**各 4 个词**。
+    /// c / z 一对暂不设：一、二级里以 c 开头的双音节词只有「从小」一个
     func testEveryAspirationWordDeclaresItsTarget() {
-        let aspirated: Set<String> = ["p", "t", "k", "c", "ch", "q"]
-        let unaspirated: Set<String> = ["b", "d", "g", "z", "zh", "j"]
+        let aspirated: Set<String> = ["p", "t", "k", "ch", "q"]
+        let unaspirated: Set<String> = ["b", "d", "g", "zh", "j"]
         var perInitial: [String: Int] = [:]
         for word in CorpusLoader.shared.lexemes(in: .aspiration) {
             guard let target = word.aspirationTarget else {
@@ -74,14 +71,24 @@ final class CorpusLoaderTests: XCTestCase {
             perInitial[target.initial, default: 0] += 1
         }
         for initial in aspirated.union(unaspirated) {
-            XCTAssertEqual(perInitial[initial] ?? 0, 6, "\(initial) 没有配平到 6 个")
+            XCTAssertEqual(perInitial[initial] ?? 0, 4, "\(initial) 不是 4 个")
         }
     }
 
-    /// 自测词集没有因为扩充而变化（`assess-v1` 不变）
-    func testAssessmentSetIsUnchangedByTheExpansion() {
+    /// 自测词集 assess-v2（2026-12-02 随新词表更换）
+    func testAssessmentSet() {
+        XCTAssertEqual(AssessmentSet.version, "assess-v2")
         XCTAssertEqual(Set(CorpusLoader.shared.assessmentPool().map(\.id)),
-                       ["xiangxin", "heshui", "sushe", "hanzi"])
+                       ["hanzi", "nver", "xuexi", "zhongwu"])
+    }
+
+    /// 旧词退出练习后，学习记录页仍能把旧记录显示成汉字
+    func testRetiredWordsStillHaveHanziForHistory() {
+        XCTAssertEqual(CorpusLoader.retiredHanzi["canjia"], "参加")
+        XCTAssertNil(CorpusLoader.shared.lexeme(id: "canjia"), "旧词不得再出题")
+        for (id, _) in CorpusLoader.retiredHanzi {
+            XCTAssertNil(CorpusLoader.shared.lexeme(id: id), "\(id) 既在旧词表又在现行词表")
+        }
     }
 
     func testAspirationFirstWord() {
@@ -111,17 +118,14 @@ final class CorpusLoaderTests: XCTestCase {
     }
 
     func testTrainingSetsAreDifficultyMatched() {
-        // 两个训练词集的"声调组合"必须逐一配对，否则条件效应会被难度差淹没。
-        // 唯一允许的例外：4+3 与 3+1 同属"降升混合"，视为等难度配对。
-        func normalized(_ set: WordSet) -> [[Int]] {
-            CorpusLoader.shared.tonePool(wordSet: set)
-                .map { $0.tones == [4, 3] || $0.tones == [3, 1] ? [9, 9] : $0.tones }
-                .sorted { "\($0)" < "\($1)" }
+        // 两个训练词集的"声调组合"必须逐一配对
+        func combos(_ set: WordSet) -> [[Int]] {
+            CorpusLoader.shared.tonePool(wordSet: set).map(\.tones).sorted { "\($0)" < "\($1)" }
         }
         XCTAssertEqual(CorpusLoader.shared.tonePool(wordSet: .set1).count,
                        CorpusLoader.shared.tonePool(wordSet: .set2).count,
                        "两训练词集词数应相同")
-        XCTAssertEqual(normalized(.set1), normalized(.set2), "两训练词集的声调组合应逐一配对")
+        XCTAssertEqual(combos(.set1), combos(.set2), "两训练词集的声调组合应逐一配对")
     }
 
     func testNextLexemeCyclesWithinCategory() {
