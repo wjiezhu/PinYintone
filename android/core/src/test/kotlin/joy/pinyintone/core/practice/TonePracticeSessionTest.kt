@@ -247,7 +247,7 @@ class TonePracticeSessionTest {
     fun wordNavigationWrapsAndPersistsCursor() {
         session.select("hanzi")
         assertEquals("hanzi", session.lexeme?.id)
-        assertEquals(13, store.practiceCursor)
+        assertEquals(62, store.practiceCursor)
         session.loadNext()
         val next = session.lexeme?.id
         assertTrue(next != "hanzi")
@@ -257,15 +257,15 @@ class TonePracticeSessionTest {
 
     @Test
     fun selfTestScoresInBackgroundButExposesNoFeedback() {
-        store.counts["xiangxin"] = 2
+        store.counts["zhongwu"] = 2
         session.beginSelfTest()
         assertEquals(Mode.SELF_TEST, session.mode)
-        assertEquals("xiangxin", session.lexeme?.id)
+        assertEquals("zhongwu", session.lexeme?.id)
         assertEquals(1, session.selfTest!!.position)
         assertEquals(4, session.selfTest!!.total)
 
         session.beginRecording()
-        session.onF0Frames(read(listOf(1, 4)))
+        session.onF0Frames(read(listOf(1, 3)))
         session.refreshLiveCurve()
         assertTrue("自测录音中不画曲线", session.learnerCurve.isEmpty())
         session.stopAndEvaluate(FeedbackStyle.DYNAMIC_F0)
@@ -282,14 +282,14 @@ class TonePracticeSessionTest {
 
         // 技术失败不推进这一题
         session.advanceSelfTest()
-        assertEquals("heshui", session.lexeme?.id)
+        assertEquals("xuexi", session.lexeme?.id)
         recordOnce(FloatArray(30))
         assertEquals(Stage.Failed(Failure.NO_VOICE), session.stage)
         session.advanceSelfTest()
-        assertEquals("heshui", session.lexeme?.id)
+        assertEquals("xuexi", session.lexeme?.id)
 
         // 走完
-        for (tones in listOf(listOf(1, 3), listOf(4, 4), listOf(4, 4))) {
+        for (tones in listOf(listOf(2, 2), listOf(3, 2), listOf(4, 4))) {
             recordOnce(read(tones)); session.advanceSelfTest()
         }
         assertTrue(session.selfTestFinished)
