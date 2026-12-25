@@ -222,8 +222,9 @@ struct HistoryEntry: Identifiable, Equatable {
 
     @MainActor
     static func loadAll() -> [HistoryEntry] {
-        let lexemes = Dictionary(uniqueKeysWithValues:
-            CorpusLoader.shared.loadLexemes().map { ($0.id, $0.hanzi) })
+        // 旧词已退出练习，但旧记录仍要显示成汉字
+        let lexemes = CorpusLoader.retiredHanzi.merging(
+            CorpusLoader.shared.loadLexemes().map { ($0.id, $0.hanzi) }) { _, current in current }
         let tone = SessionRepository.shared.fetchAllForHistory()
             .map { HistoryEntry(session: $0) { lexemes[$0] ?? $0 } }
         let free = FreeTextRepository.shared.fetchHistory().map(HistoryEntry.init(freeText:))

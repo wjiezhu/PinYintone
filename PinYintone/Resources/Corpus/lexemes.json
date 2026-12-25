@@ -8,7 +8,7 @@
       4
     ],
     "category": "aspiration",
-    "focus": "P(送气) vs B(不送气)",
+    "focus": "P(送气)",
     "french": "Courir",
     "darija": "Jri (جري)",
     "audioFilename": null,
@@ -21,67 +21,361 @@
     "english": "Run"
   },
   {
-    "id": "bangzhu",
-    "hanzi": "帮助",
-    "pinyin": "bāng zhù",
+    "id": "pangbian",
+    "hanzi": "旁边",
+    "pinyin": "páng biān",
     "tones": [
-      1,
+      2,
+      1
+    ],
+    "category": "aspiration",
+    "focus": "P(送气)",
+    "french": "À côté",
+    "darija": "Hda (حدا)",
+    "audioFilename": null,
+    "aspirationTarget": {
+      "initial": "p",
+      "aspirated": true
+    },
+    "spanish": "Al lado",
+    "italian": "Accanto",
+    "english": "Beside"
+  },
+  {
+    "id": "pengyou",
+    "hanzi": "朋友",
+    "pinyin": "péng you",
+    "tones": [
+      2,
+      5
+    ],
+    "category": "aspiration",
+    "focus": "P(送气)",
+    "french": "Ami",
+    "darija": "Sa7bi (صاحبي)",
+    "audioFilename": null,
+    "aspirationTarget": {
+      "initial": "p",
+      "aspirated": true
+    },
+    "spanish": "Amigo",
+    "italian": "Amico",
+    "english": "Friend"
+  },
+  {
+    "id": "piaoliang",
+    "hanzi": "漂亮",
+    "pinyin": "piào liang",
+    "tones": [
+      4,
+      5
+    ],
+    "category": "aspiration",
+    "focus": "P(送气)",
+    "french": "Joli",
+    "darija": "Zwin (زوين)",
+    "audioFilename": null,
+    "aspirationTarget": {
+      "initial": "p",
+      "aspirated": true
+    },
+    "spanish": "Bonito",
+    "italian": "Bello",
+    "english": "Pretty"
+  },
+  {
+    "id": "baise",
+    "hanzi": "白色",
+    "pinyin": "bái sè",
+    "tones": [
+      2,
       4
     ],
     "category": "aspiration",
-    "focus": "B(不送气对照组)",
-    "french": "Aider",
-    "darija": "3awen (عاون)",
+    "focus": "B(不送气)",
+    "french": "Blanc",
+    "darija": "Byed (بيض)",
     "audioFilename": null,
     "aspirationTarget": {
       "initial": "b",
       "aspirated": false
     },
-    "spanish": "Ayudar",
-    "italian": "Aiutare",
-    "english": "Help"
+    "spanish": "Blanco",
+    "italian": "Bianco",
+    "english": "White"
   },
   {
-    "id": "tingdong",
-    "hanzi": "听懂",
-    "pinyin": "tīng dǒng",
+    "id": "bangmang",
+    "hanzi": "帮忙",
+    "pinyin": "bāng máng",
     "tones": [
       1,
-      3
+      2
     ],
     "category": "aspiration",
-    "focus": "T(送气) vs D(不送气)",
-    "french": "Comprendre",
-    "darija": "Fhem (فهم)",
+    "focus": "B(不送气)",
+    "french": "Donner un coup de main",
+    "darija": "Aawen (عاون)",
+    "audioFilename": null,
+    "aspirationTarget": {
+      "initial": "b",
+      "aspirated": false
+    },
+    "spanish": "Echar una mano",
+    "italian": "Dare una mano",
+    "english": "Lend a hand"
+  },
+  {
+    "id": "beizi",
+    "hanzi": "杯子",
+    "pinyin": "bēi zi",
+    "tones": [
+      1,
+      5
+    ],
+    "category": "aspiration",
+    "focus": "B(不送气)",
+    "french": "Verre, tasse",
+    "darija": "Kas (كاس)",
+    "audioFilename": null,
+    "aspirationTarget": {
+      "initial": "b",
+      "aspirated": false
+    },
+    "spanish": "Vaso",
+    "italian": "Bicchiere",
+    "english": "Cup"
+  },
+  {
+    "id": "benzi",
+    "hanzi": "本子",
+    "pinyin": "běn zi",
+    "tones": [
+      3,
+      5
+    ],
+    "category": "aspiration",
+    "focus": "B(不送气)",
+    "french": "Cahier",
+    "darija": "Kunnash (كناش)",
+    "audioFilename": null,
+    "aspirationTarget": {
+      "initial": "b",
+      "aspirated": false
+    },
+    "spanish": "Cuaderno",
+    "italian": "Quaderno",
+    "english": "Notebook"
+  },
+  {
+    "id": "tianqi",
+    "hanzi": "天气",
+    "pinyin": "tiān qì",
+    "tones": [
+      1,
+      4
+    ],
+    "category": "aspiration",
+    "focus": "T(送气)",
+    "french": "Temps (météo)",
+    "darija": "Jew (الجو)",
     "audioFilename": null,
     "aspirationTarget": {
       "initial": "t",
       "aspirated": true
     },
-    "spanish": "Entender (al oír)",
-    "italian": "Capire (ascoltando)",
-    "english": "Understand (by listening)"
+    "spanish": "Tiempo (clima)",
+    "italian": "Tempo (meteo)",
+    "english": "Weather"
   },
   {
-    "id": "dengdai",
-    "hanzi": "等待",
-    "pinyin": "děng dài",
+    "id": "tingjian",
+    "hanzi": "听见",
+    "pinyin": "tīng jiàn",
     "tones": [
-      3,
+      1,
       4
     ],
     "category": "aspiration",
-    "focus": "D(不送气对照组)",
-    "french": "Attendre",
-    "darija": "Tsna (تسنى)",
+    "focus": "T(送气)",
+    "french": "Entendre",
+    "darija": "Sme3 (سمع)",
+    "audioFilename": null,
+    "aspirationTarget": {
+      "initial": "t",
+      "aspirated": true
+    },
+    "spanish": "Oír",
+    "italian": "Sentire",
+    "english": "Hear"
+  },
+  {
+    "id": "tiaowu",
+    "hanzi": "跳舞",
+    "pinyin": "tiào wǔ",
+    "tones": [
+      4,
+      3
+    ],
+    "category": "aspiration",
+    "focus": "T(送气)",
+    "french": "Danser",
+    "darija": "Chteh (شطح)",
+    "audioFilename": null,
+    "aspirationTarget": {
+      "initial": "t",
+      "aspirated": true
+    },
+    "spanish": "Bailar",
+    "italian": "Ballare",
+    "english": "Dance"
+  },
+  {
+    "id": "tamen",
+    "hanzi": "他们",
+    "pinyin": "tā men",
+    "tones": [
+      1,
+      5
+    ],
+    "category": "aspiration",
+    "focus": "T(送气)",
+    "french": "Ils",
+    "darija": "Homa (هوما)",
+    "audioFilename": null,
+    "aspirationTarget": {
+      "initial": "t",
+      "aspirated": true
+    },
+    "spanish": "Ellos",
+    "italian": "Loro",
+    "english": "They"
+  },
+  {
+    "id": "dianhua",
+    "hanzi": "电话",
+    "pinyin": "diàn huà",
+    "tones": [
+      4,
+      4
+    ],
+    "category": "aspiration",
+    "focus": "D(不送气)",
+    "french": "Téléphone",
+    "darija": "Tilifoun (تيليفون)",
     "audioFilename": null,
     "aspirationTarget": {
       "initial": "d",
       "aspirated": false
     },
-    "spanish": "Esperar",
-    "italian": "Aspettare",
-    "english": "Wait"
+    "spanish": "Teléfono",
+    "italian": "Telefono",
+    "english": "Telephone"
+  },
+  {
+    "id": "dushu",
+    "hanzi": "读书",
+    "pinyin": "dú shū",
+    "tones": [
+      2,
+      1
+    ],
+    "category": "aspiration",
+    "focus": "D(不送气)",
+    "french": "Lire, étudier",
+    "darija": "Qra (قرا)",
+    "audioFilename": null,
+    "aspirationTarget": {
+      "initial": "d",
+      "aspirated": false
+    },
+    "spanish": "Leer, estudiar",
+    "italian": "Leggere, studiare",
+    "english": "Read, study"
+  },
+  {
+    "id": "danshi",
+    "hanzi": "但是",
+    "pinyin": "dàn shì",
+    "tones": [
+      4,
+      4
+    ],
+    "category": "aspiration",
+    "focus": "D(不送气)",
+    "french": "Mais",
+    "darija": "Walakin (ولكن)",
+    "audioFilename": null,
+    "aspirationTarget": {
+      "initial": "d",
+      "aspirated": false
+    },
+    "spanish": "Pero",
+    "italian": "Ma",
+    "english": "But"
+  },
+  {
+    "id": "dongxi",
+    "hanzi": "东西",
+    "pinyin": "dōng xi",
+    "tones": [
+      1,
+      5
+    ],
+    "category": "aspiration",
+    "focus": "D(不送气)",
+    "french": "Chose",
+    "darija": "7aja (حاجة)",
+    "audioFilename": null,
+    "aspirationTarget": {
+      "initial": "d",
+      "aspirated": false
+    },
+    "spanish": "Cosa",
+    "italian": "Cosa",
+    "english": "Thing"
+  },
+  {
+    "id": "kaiche",
+    "hanzi": "开车",
+    "pinyin": "kāi chē",
+    "tones": [
+      1,
+      1
+    ],
+    "category": "aspiration",
+    "focus": "K(送气)",
+    "french": "Conduire",
+    "darija": "Sa9 (ساق)",
+    "audioFilename": null,
+    "aspirationTarget": {
+      "initial": "k",
+      "aspirated": true
+    },
+    "spanish": "Conducir",
+    "italian": "Guidare",
+    "english": "Drive"
+  },
+  {
+    "id": "kaishi",
+    "hanzi": "开始",
+    "pinyin": "kāi shǐ",
+    "tones": [
+      1,
+      3
+    ],
+    "category": "aspiration",
+    "focus": "K(送气)",
+    "french": "Commencer",
+    "darija": "Bda (بدا)",
+    "audioFilename": null,
+    "aspirationTarget": {
+      "initial": "k",
+      "aspirated": true
+    },
+    "spanish": "Empezar",
+    "italian": "Cominciare",
+    "english": "Begin"
   },
   {
     "id": "kaoshi",
@@ -105,6 +399,90 @@
     "english": "Exam"
   },
   {
+    "id": "kafei",
+    "hanzi": "咖啡",
+    "pinyin": "kā fēi",
+    "tones": [
+      1,
+      1
+    ],
+    "category": "aspiration",
+    "focus": "K(送气)",
+    "french": "Café",
+    "darija": "Qahwa (قهوة)",
+    "audioFilename": null,
+    "aspirationTarget": {
+      "initial": "k",
+      "aspirated": true
+    },
+    "spanish": "Café",
+    "italian": "Caffè",
+    "english": "Coffee"
+  },
+  {
+    "id": "gaozhong",
+    "hanzi": "高中",
+    "pinyin": "gāo zhōng",
+    "tones": [
+      1,
+      1
+    ],
+    "category": "aspiration",
+    "focus": "G(不送气)",
+    "french": "Lycée",
+    "darija": "Lycée (ليسي)",
+    "audioFilename": null,
+    "aspirationTarget": {
+      "initial": "g",
+      "aspirated": false
+    },
+    "spanish": "Bachillerato",
+    "italian": "Liceo",
+    "english": "High school"
+  },
+  {
+    "id": "guonian",
+    "hanzi": "过年",
+    "pinyin": "guò nián",
+    "tones": [
+      4,
+      2
+    ],
+    "category": "aspiration",
+    "focus": "G(不送气)",
+    "french": "Fêter le Nouvel An",
+    "darija": "7tafel b ras l3am (حتافل براس العام)",
+    "audioFilename": null,
+    "aspirationTarget": {
+      "initial": "g",
+      "aspirated": false
+    },
+    "spanish": "Celebrar el Año Nuevo",
+    "italian": "Festeggiare il Capodanno",
+    "english": "Celebrate the New Year"
+  },
+  {
+    "id": "gege",
+    "hanzi": "哥哥",
+    "pinyin": "gē ge",
+    "tones": [
+      1,
+      5
+    ],
+    "category": "aspiration",
+    "focus": "G(不送气)",
+    "french": "Grand frère",
+    "darija": "Khouya lkbir (خويا الكبير)",
+    "audioFilename": null,
+    "aspirationTarget": {
+      "initial": "g",
+      "aspirated": false
+    },
+    "spanish": "Hermano mayor",
+    "italian": "Fratello maggiore",
+    "english": "Older brother"
+  },
+  {
     "id": "gaosu",
     "hanzi": "告诉",
     "pinyin": "gào su",
@@ -113,7 +491,7 @@
       5
     ],
     "category": "aspiration",
-    "focus": "G(不送气对照组)",
+    "focus": "G(不送气)",
     "french": "Dire",
     "darija": "Goul (گول)",
     "audioFilename": null,
@@ -126,6 +504,1422 @@
     "english": "Tell"
   },
   {
+    "id": "qingwen",
+    "hanzi": "请问",
+    "pinyin": "qǐng wèn",
+    "tones": [
+      3,
+      4
+    ],
+    "category": "aspiration",
+    "focus": "Q(送气)",
+    "french": "Excusez-moi (pour demander)",
+    "darija": "Sme7 liya (سمح ليا)",
+    "audioFilename": null,
+    "aspirationTarget": {
+      "initial": "q",
+      "aspirated": true
+    },
+    "spanish": "Disculpe",
+    "italian": "Scusi",
+    "english": "Excuse me (may I ask)"
+  },
+  {
+    "id": "qianmian",
+    "hanzi": "前面",
+    "pinyin": "qián miàn",
+    "tones": [
+      2,
+      4
+    ],
+    "category": "aspiration",
+    "focus": "Q(送气)",
+    "french": "Devant",
+    "darija": "L9eddam (القدام)",
+    "audioFilename": null,
+    "aspirationTarget": {
+      "initial": "q",
+      "aspirated": true
+    },
+    "spanish": "Delante",
+    "italian": "Davanti",
+    "english": "In front"
+  },
+  {
+    "id": "qunian",
+    "hanzi": "去年",
+    "pinyin": "qù nián",
+    "tones": [
+      4,
+      2
+    ],
+    "category": "aspiration",
+    "focus": "Q(送气)",
+    "french": "L'année dernière",
+    "darija": "Lam lli fat (العام اللي فات)",
+    "audioFilename": null,
+    "aspirationTarget": {
+      "initial": "q",
+      "aspirated": true
+    },
+    "spanish": "El año pasado",
+    "italian": "L'anno scorso",
+    "english": "Last year"
+  },
+  {
+    "id": "qizi",
+    "hanzi": "妻子",
+    "pinyin": "qī zi",
+    "tones": [
+      1,
+      5
+    ],
+    "category": "aspiration",
+    "focus": "Q(送气)",
+    "french": "Épouse",
+    "darija": "Mra (مرا)",
+    "audioFilename": null,
+    "aspirationTarget": {
+      "initial": "q",
+      "aspirated": true
+    },
+    "spanish": "Esposa",
+    "italian": "Moglie",
+    "english": "Wife"
+  },
+  {
+    "id": "jidan",
+    "hanzi": "鸡蛋",
+    "pinyin": "jī dàn",
+    "tones": [
+      1,
+      4
+    ],
+    "category": "aspiration",
+    "focus": "J(不送气)",
+    "french": "Œuf",
+    "darija": "Bida (بيضة)",
+    "audioFilename": null,
+    "aspirationTarget": {
+      "initial": "j",
+      "aspirated": false
+    },
+    "spanish": "Huevo",
+    "italian": "Uovo",
+    "english": "Egg"
+  },
+  {
+    "id": "jiaozi",
+    "hanzi": "饺子",
+    "pinyin": "jiǎo zi",
+    "tones": [
+      3,
+      5
+    ],
+    "category": "aspiration",
+    "focus": "J(不送气)",
+    "french": "Raviolis chinois",
+    "darija": "Jiaozi (جياوزي)",
+    "audioFilename": null,
+    "aspirationTarget": {
+      "initial": "j",
+      "aspirated": false
+    },
+    "spanish": "Empanadillas chinas",
+    "italian": "Ravioli cinesi",
+    "english": "Dumplings"
+  },
+  {
+    "id": "jieshao",
+    "hanzi": "介绍",
+    "pinyin": "jiè shào",
+    "tones": [
+      4,
+      4
+    ],
+    "category": "aspiration",
+    "focus": "J(不送气)",
+    "french": "Présenter",
+    "darija": "Qeddem (قدم)",
+    "audioFilename": null,
+    "aspirationTarget": {
+      "initial": "j",
+      "aspirated": false
+    },
+    "spanish": "Presentar",
+    "italian": "Presentare",
+    "english": "Introduce"
+  },
+  {
+    "id": "jiejie",
+    "hanzi": "姐姐",
+    "pinyin": "jiě jie",
+    "tones": [
+      3,
+      5
+    ],
+    "category": "aspiration",
+    "focus": "J(不送气)",
+    "french": "Grande sœur",
+    "darija": "Khti lkbira (ختي الكبيرة)",
+    "audioFilename": null,
+    "aspirationTarget": {
+      "initial": "j",
+      "aspirated": false
+    },
+    "spanish": "Hermana mayor",
+    "italian": "Sorella maggiore",
+    "english": "Older sister"
+  },
+  {
+    "id": "chaoshi",
+    "hanzi": "超市",
+    "pinyin": "chāo shì",
+    "tones": [
+      1,
+      4
+    ],
+    "category": "aspiration",
+    "focus": "CH(送气)",
+    "french": "Supermarché",
+    "darija": "Supermarché (سوبيرمارشي)",
+    "audioFilename": null,
+    "aspirationTarget": {
+      "initial": "ch",
+      "aspirated": true
+    },
+    "spanish": "Supermercado",
+    "italian": "Supermercato",
+    "english": "Supermarket"
+  },
+  {
+    "id": "chezhan",
+    "hanzi": "车站",
+    "pinyin": "chē zhàn",
+    "tones": [
+      1,
+      4
+    ],
+    "category": "aspiration",
+    "focus": "CH(送气)",
+    "french": "Gare, arrêt",
+    "darija": "Lm7atta (المحطة)",
+    "audioFilename": null,
+    "aspirationTarget": {
+      "initial": "ch",
+      "aspirated": true
+    },
+    "spanish": "Estación",
+    "italian": "Stazione",
+    "english": "Station"
+  },
+  {
+    "id": "chuguo",
+    "hanzi": "出国",
+    "pinyin": "chū guó",
+    "tones": [
+      1,
+      2
+    ],
+    "category": "aspiration",
+    "focus": "CH(送气)",
+    "french": "Partir à l'étranger",
+    "darija": "Mcha l lkharij (مشى للخارج)",
+    "audioFilename": null,
+    "aspirationTarget": {
+      "initial": "ch",
+      "aspirated": true
+    },
+    "spanish": "Ir al extranjero",
+    "italian": "Andare all'estero",
+    "english": "Go abroad"
+  },
+  {
+    "id": "chumen",
+    "hanzi": "出门",
+    "pinyin": "chū mén",
+    "tones": [
+      1,
+      2
+    ],
+    "category": "aspiration",
+    "focus": "CH(送气)",
+    "french": "Sortir",
+    "darija": "Khrej (خرج)",
+    "audioFilename": null,
+    "aspirationTarget": {
+      "initial": "ch",
+      "aspirated": true
+    },
+    "spanish": "Salir de casa",
+    "italian": "Uscire",
+    "english": "Go out"
+  },
+  {
+    "id": "zhidao",
+    "hanzi": "知道",
+    "pinyin": "zhī dào",
+    "tones": [
+      1,
+      4
+    ],
+    "category": "aspiration",
+    "focus": "ZH(不送气)",
+    "french": "Savoir",
+    "darija": "3ref (عرف)",
+    "audioFilename": null,
+    "aspirationTarget": {
+      "initial": "zh",
+      "aspirated": false
+    },
+    "spanish": "Saber",
+    "italian": "Sapere",
+    "english": "Know"
+  },
+  {
+    "id": "zhongwen",
+    "hanzi": "中文",
+    "pinyin": "zhōng wén",
+    "tones": [
+      1,
+      2
+    ],
+    "category": "aspiration",
+    "focus": "ZH(不送气)",
+    "french": "Chinois (langue)",
+    "darija": "Chinwiya (الشينوية)",
+    "audioFilename": null,
+    "aspirationTarget": {
+      "initial": "zh",
+      "aspirated": false
+    },
+    "spanish": "Chino (idioma)",
+    "italian": "Cinese (lingua)",
+    "english": "Chinese (language)"
+  },
+  {
+    "id": "zhongxue",
+    "hanzi": "中学",
+    "pinyin": "zhōng xué",
+    "tones": [
+      1,
+      2
+    ],
+    "category": "aspiration",
+    "focus": "ZH(不送气)",
+    "french": "Collège",
+    "darija": "Collège (كوليج)",
+    "audioFilename": null,
+    "aspirationTarget": {
+      "initial": "zh",
+      "aspirated": false
+    },
+    "spanish": "Escuela secundaria",
+    "italian": "Scuola media",
+    "english": "Middle school"
+  },
+  {
+    "id": "zhuozi",
+    "hanzi": "桌子",
+    "pinyin": "zhuō zi",
+    "tones": [
+      1,
+      5
+    ],
+    "category": "aspiration",
+    "focus": "ZH(不送气)",
+    "french": "Table",
+    "darija": "Tabla (طبلة)",
+    "audioFilename": null,
+    "aspirationTarget": {
+      "initial": "zh",
+      "aspirated": false
+    },
+    "spanish": "Mesa",
+    "italian": "Tavolo",
+    "english": "Table"
+  },
+  {
+    "id": "yisheng",
+    "hanzi": "医生",
+    "pinyin": "yī shēng",
+    "tones": [
+      1,
+      1
+    ],
+    "category": "tone",
+    "focus": "1+1 声调组合",
+    "french": "Médecin",
+    "darija": "Tbib (طبيب)",
+    "audioFilename": null,
+    "wordSet": "set1",
+    "spanish": "Médico",
+    "italian": "Medico",
+    "english": "Doctor"
+  },
+  {
+    "id": "jintian",
+    "hanzi": "今天",
+    "pinyin": "jīn tiān",
+    "tones": [
+      1,
+      1
+    ],
+    "category": "tone",
+    "focus": "1+1 声调组合",
+    "french": "Aujourd'hui",
+    "darija": "Lyoum (اليوم)",
+    "audioFilename": null,
+    "wordSet": "set2",
+    "spanish": "Hoy",
+    "italian": "Oggi",
+    "english": "Today"
+  },
+  {
+    "id": "feiji",
+    "hanzi": "飞机",
+    "pinyin": "fēi jī",
+    "tones": [
+      1,
+      1
+    ],
+    "category": "tone",
+    "focus": "1+1 声调组合",
+    "french": "Avion",
+    "darija": "Tiyyara (طيارة)",
+    "audioFilename": null,
+    "wordSet": "expansion",
+    "spanish": "Avión",
+    "italian": "Aereo",
+    "english": "Airplane"
+  },
+  {
+    "id": "gongsi",
+    "hanzi": "公司",
+    "pinyin": "gōng sī",
+    "tones": [
+      1,
+      1
+    ],
+    "category": "tone",
+    "focus": "1+1 声调组合",
+    "french": "Entreprise",
+    "darija": "Charika (شركة)",
+    "audioFilename": null,
+    "wordSet": "expansion",
+    "spanish": "Empresa",
+    "italian": "Azienda",
+    "english": "Company"
+  },
+  {
+    "id": "zhongguo",
+    "hanzi": "中国",
+    "pinyin": "zhōng guó",
+    "tones": [
+      1,
+      2
+    ],
+    "category": "tone",
+    "focus": "1+2 声调组合",
+    "french": "Chine",
+    "darija": "Chinwa (الشينوا)",
+    "audioFilename": null,
+    "wordSet": "expansion",
+    "spanish": "China",
+    "italian": "Cina",
+    "english": "China"
+  },
+  {
+    "id": "feichang",
+    "hanzi": "非常",
+    "pinyin": "fēi cháng",
+    "tones": [
+      1,
+      2
+    ],
+    "category": "tone",
+    "focus": "1+2 声调组合",
+    "french": "Très",
+    "darija": "Bezzaf (بزاف)",
+    "audioFilename": null,
+    "wordSet": "expansion",
+    "spanish": "Muy",
+    "italian": "Molto",
+    "english": "Very"
+  },
+  {
+    "id": "jinnian",
+    "hanzi": "今年",
+    "pinyin": "jīn nián",
+    "tones": [
+      1,
+      2
+    ],
+    "category": "tone",
+    "focus": "1+2 声调组合",
+    "french": "Cette année",
+    "darija": "Had l3am (هاد العام)",
+    "audioFilename": null,
+    "wordSet": "expansion",
+    "spanish": "Este año",
+    "italian": "Quest'anno",
+    "english": "This year"
+  },
+  {
+    "id": "jiaren",
+    "hanzi": "家人",
+    "pinyin": "jiā rén",
+    "tones": [
+      1,
+      2
+    ],
+    "category": "tone",
+    "focus": "1+2 声调组合",
+    "french": "Famille",
+    "darija": "L3a2ila (العائلة)",
+    "audioFilename": null,
+    "wordSet": "expansion",
+    "spanish": "Familia",
+    "italian": "Famiglia",
+    "english": "Family members"
+  },
+  {
+    "id": "shenti",
+    "hanzi": "身体",
+    "pinyin": "shēn tǐ",
+    "tones": [
+      1,
+      3
+    ],
+    "category": "tone",
+    "focus": "1+3 声调组合",
+    "french": "Corps",
+    "darija": "Jassad (جسد)",
+    "audioFilename": null,
+    "wordSet": "set1",
+    "spanish": "Cuerpo",
+    "italian": "Corpo",
+    "english": "Body"
+  },
+  {
+    "id": "zhongwu",
+    "hanzi": "中午",
+    "pinyin": "zhōng wǔ",
+    "tones": [
+      1,
+      3
+    ],
+    "category": "tone",
+    "focus": "1+3 声调组合",
+    "french": "Midi",
+    "darija": "Tnach (الطناش)",
+    "audioFilename": null,
+    "wordSet": "assessment",
+    "spanish": "Mediodía",
+    "italian": "Mezzogiorno",
+    "english": "Noon"
+  },
+  {
+    "id": "jichang",
+    "hanzi": "机场",
+    "pinyin": "jī chǎng",
+    "tones": [
+      1,
+      3
+    ],
+    "category": "tone",
+    "focus": "1+3 声调组合",
+    "french": "Aéroport",
+    "darija": "Matar (مطار)",
+    "audioFilename": null,
+    "wordSet": "set2",
+    "spanish": "Aeropuerto",
+    "italian": "Aeroporto",
+    "english": "Airport"
+  },
+  {
+    "id": "shangchang",
+    "hanzi": "商场",
+    "pinyin": "shāng chǎng",
+    "tones": [
+      1,
+      3
+    ],
+    "category": "tone",
+    "focus": "1+3 声调组合",
+    "french": "Centre commercial",
+    "darija": "Mall (مول)",
+    "audioFilename": null,
+    "wordSet": "expansion",
+    "spanish": "Centro comercial",
+    "italian": "Centro commerciale",
+    "english": "Shopping mall"
+  },
+  {
+    "id": "gaoxing",
+    "hanzi": "高兴",
+    "pinyin": "gāo xìng",
+    "tones": [
+      1,
+      4
+    ],
+    "category": "tone",
+    "focus": "1+4 声调组合",
+    "french": "Content",
+    "darija": "Ferhan (فرحان)",
+    "audioFilename": null,
+    "wordSet": "expansion",
+    "spanish": "Contento",
+    "italian": "Contento",
+    "english": "Happy"
+  },
+  {
+    "id": "gongzuo",
+    "hanzi": "工作",
+    "pinyin": "gōng zuò",
+    "tones": [
+      1,
+      4
+    ],
+    "category": "tone",
+    "focus": "1+4 声调组合",
+    "french": "Travail",
+    "darija": "Khedma (خدمة)",
+    "audioFilename": null,
+    "wordSet": "expansion",
+    "spanish": "Trabajo",
+    "italian": "Lavoro",
+    "english": "Work"
+  },
+  {
+    "id": "shangdian",
+    "hanzi": "商店",
+    "pinyin": "shāng diàn",
+    "tones": [
+      1,
+      4
+    ],
+    "category": "tone",
+    "focus": "1+4 声调组合",
+    "french": "Magasin",
+    "darija": "Hanout (حانوت)",
+    "audioFilename": null,
+    "wordSet": "expansion",
+    "spanish": "Tienda",
+    "italian": "Negozio",
+    "english": "Shop"
+  },
+  {
+    "id": "yiyuan",
+    "hanzi": "医院",
+    "pinyin": "yī yuàn",
+    "tones": [
+      1,
+      4
+    ],
+    "category": "tone",
+    "focus": "1+4 声调组合",
+    "french": "Hôpital",
+    "darija": "Sbitar (سبيطار)",
+    "audioFilename": null,
+    "wordSet": "expansion",
+    "spanish": "Hospital",
+    "italian": "Ospedale",
+    "english": "Hospital"
+  },
+  {
+    "id": "mingtian",
+    "hanzi": "明天",
+    "pinyin": "míng tiān",
+    "tones": [
+      2,
+      1
+    ],
+    "category": "tone",
+    "focus": "2+1 声调组合",
+    "french": "Demain",
+    "darija": "Ghedda (غدا)",
+    "audioFilename": null,
+    "wordSet": "set1",
+    "spanish": "Mañana",
+    "italian": "Domani",
+    "english": "Tomorrow"
+  },
+  {
+    "id": "zuotian",
+    "hanzi": "昨天",
+    "pinyin": "zuó tiān",
+    "tones": [
+      2,
+      1
+    ],
+    "category": "tone",
+    "focus": "2+1 声调组合",
+    "french": "Hier",
+    "darija": "Lbareh (البارح)",
+    "audioFilename": null,
+    "wordSet": "set2",
+    "spanish": "Ayer",
+    "italian": "Ieri",
+    "english": "Yesterday"
+  },
+  {
+    "id": "shijian",
+    "hanzi": "时间",
+    "pinyin": "shí jiān",
+    "tones": [
+      2,
+      1
+    ],
+    "category": "tone",
+    "focus": "2+1 声调组合",
+    "french": "Temps",
+    "darija": "Weqt (وقت)",
+    "audioFilename": null,
+    "wordSet": "expansion",
+    "spanish": "Tiempo",
+    "italian": "Tempo",
+    "english": "Time"
+  },
+  {
+    "id": "fangjian",
+    "hanzi": "房间",
+    "pinyin": "fáng jiān",
+    "tones": [
+      2,
+      1
+    ],
+    "category": "tone",
+    "focus": "2+1 声调组合",
+    "french": "Chambre",
+    "darija": "Bit (بيت)",
+    "audioFilename": null,
+    "wordSet": "expansion",
+    "spanish": "Habitación",
+    "italian": "Stanza",
+    "english": "Room"
+  },
+  {
+    "id": "tongxue",
+    "hanzi": "同学",
+    "pinyin": "tóng xué",
+    "tones": [
+      2,
+      2
+    ],
+    "category": "tone",
+    "focus": "2+2 声调组合",
+    "french": "Camarade de classe",
+    "darija": "Sahbi f lqraya (صاحبي في القراية)",
+    "audioFilename": null,
+    "wordSet": "expansion",
+    "spanish": "Compañero de clase",
+    "italian": "Compagno di classe",
+    "english": "Classmate"
+  },
+  {
+    "id": "xuexi",
+    "hanzi": "学习",
+    "pinyin": "xué xí",
+    "tones": [
+      2,
+      2
+    ],
+    "category": "tone",
+    "focus": "2+2 声调组合",
+    "french": "Étudier",
+    "darija": "Qra (قرا)",
+    "audioFilename": null,
+    "wordSet": "assessment",
+    "spanish": "Estudiar",
+    "italian": "Studiare",
+    "english": "Study"
+  },
+  {
+    "id": "mingnian",
+    "hanzi": "明年",
+    "pinyin": "míng nián",
+    "tones": [
+      2,
+      2
+    ],
+    "category": "tone",
+    "focus": "2+2 声调组合",
+    "french": "L'année prochaine",
+    "darija": "L3am jay (العام الجاي)",
+    "audioFilename": null,
+    "wordSet": "expansion",
+    "spanish": "El año que viene",
+    "italian": "L'anno prossimo",
+    "english": "Next year"
+  },
+  {
+    "id": "lanqiu",
+    "hanzi": "篮球",
+    "pinyin": "lán qiú",
+    "tones": [
+      2,
+      2
+    ],
+    "category": "tone",
+    "focus": "2+2 声调组合",
+    "french": "Basket-ball",
+    "darija": "Basket (باسكيط)",
+    "audioFilename": null,
+    "wordSet": "expansion",
+    "spanish": "Baloncesto",
+    "italian": "Pallacanestro",
+    "english": "Basketball"
+  },
+  {
+    "id": "niunai",
+    "hanzi": "牛奶",
+    "pinyin": "niú nǎi",
+    "tones": [
+      2,
+      3
+    ],
+    "category": "tone",
+    "focus": "2+3 声调组合",
+    "french": "Lait",
+    "darija": "Hlib (حليب)",
+    "audioFilename": null,
+    "wordSet": "expansion",
+    "spanish": "Leche",
+    "italian": "Latte",
+    "english": "Milk"
+  },
+  {
+    "id": "pingguo",
+    "hanzi": "苹果",
+    "pinyin": "píng guǒ",
+    "tones": [
+      2,
+      3
+    ],
+    "category": "tone",
+    "focus": "2+3 声调组合",
+    "french": "Pomme",
+    "darija": "Teffah (تفاح)",
+    "audioFilename": null,
+    "wordSet": "expansion",
+    "spanish": "Manzana",
+    "italian": "Mela",
+    "english": "Apple"
+  },
+  {
+    "id": "youyong",
+    "hanzi": "游泳",
+    "pinyin": "yóu yǒng",
+    "tones": [
+      2,
+      3
+    ],
+    "category": "tone",
+    "focus": "2+3 声调组合",
+    "french": "Nager",
+    "darija": "Aam (عام)",
+    "audioFilename": null,
+    "wordSet": "expansion",
+    "spanish": "Nadar",
+    "italian": "Nuotare",
+    "english": "Swim"
+  },
+  {
+    "id": "menkou",
+    "hanzi": "门口",
+    "pinyin": "mén kǒu",
+    "tones": [
+      2,
+      3
+    ],
+    "category": "tone",
+    "focus": "2+3 声调组合",
+    "french": "Entrée (devant la porte)",
+    "darija": "9eddam lbab (قدام الباب)",
+    "audioFilename": null,
+    "wordSet": "expansion",
+    "spanish": "Entrada",
+    "italian": "Ingresso",
+    "english": "Doorway"
+  },
+  {
+    "id": "xuexiao",
+    "hanzi": "学校",
+    "pinyin": "xué xiào",
+    "tones": [
+      2,
+      4
+    ],
+    "category": "tone",
+    "focus": "2+4 声调组合",
+    "french": "École",
+    "darija": "Medrasa (مدرسة)",
+    "audioFilename": null,
+    "wordSet": "expansion",
+    "spanish": "Escuela",
+    "italian": "Scuola",
+    "english": "School"
+  },
+  {
+    "id": "yanse",
+    "hanzi": "颜色",
+    "pinyin": "yán sè",
+    "tones": [
+      2,
+      4
+    ],
+    "category": "tone",
+    "focus": "2+4 声调组合",
+    "french": "Couleur",
+    "darija": "Loun (لون)",
+    "audioFilename": null,
+    "wordSet": "expansion",
+    "spanish": "Color",
+    "italian": "Colore",
+    "english": "Color"
+  },
+  {
+    "id": "hongse",
+    "hanzi": "红色",
+    "pinyin": "hóng sè",
+    "tones": [
+      2,
+      4
+    ],
+    "category": "tone",
+    "focus": "2+4 声调组合",
+    "french": "Rouge",
+    "darija": "L7mer (لحمر)",
+    "audioFilename": null,
+    "wordSet": "expansion",
+    "spanish": "Rojo",
+    "italian": "Rosso",
+    "english": "Red"
+  },
+  {
+    "id": "menpiao",
+    "hanzi": "门票",
+    "pinyin": "mén piào",
+    "tones": [
+      2,
+      4
+    ],
+    "category": "tone",
+    "focus": "2+4 声调组合",
+    "french": "Billet d'entrée",
+    "darija": "Tikit (تيكيت)",
+    "audioFilename": null,
+    "wordSet": "expansion",
+    "spanish": "Entrada (billete)",
+    "italian": "Biglietto d'ingresso",
+    "english": "Admission ticket"
+  },
+  {
+    "id": "laoshi",
+    "hanzi": "老师",
+    "pinyin": "lǎo shī",
+    "tones": [
+      3,
+      1
+    ],
+    "category": "tone",
+    "focus": "3+1 声调组合",
+    "french": "Professeur",
+    "darija": "Oustad (أستاذ)",
+    "audioFilename": null,
+    "wordSet": "expansion",
+    "spanish": "Profesor",
+    "italian": "Insegnante",
+    "english": "Teacher"
+  },
+  {
+    "id": "shouji",
+    "hanzi": "手机",
+    "pinyin": "shǒu jī",
+    "tones": [
+      3,
+      1
+    ],
+    "category": "tone",
+    "focus": "3+1 声调组合",
+    "french": "Téléphone portable",
+    "darija": "Portable (بورطابل)",
+    "audioFilename": null,
+    "wordSet": "expansion",
+    "spanish": "Móvil",
+    "italian": "Cellulare",
+    "english": "Mobile phone"
+  },
+  {
+    "id": "huoche",
+    "hanzi": "火车",
+    "pinyin": "huǒ chē",
+    "tones": [
+      3,
+      1
+    ],
+    "category": "tone",
+    "focus": "3+1 声调组合",
+    "french": "Train",
+    "darija": "Tran (تران)",
+    "audioFilename": null,
+    "wordSet": "expansion",
+    "spanish": "Tren",
+    "italian": "Treno",
+    "english": "Train"
+  },
+  {
+    "id": "yijing",
+    "hanzi": "已经",
+    "pinyin": "yǐ jīng",
+    "tones": [
+      3,
+      1
+    ],
+    "category": "tone",
+    "focus": "3+1 声调组合",
+    "french": "Déjà",
+    "darija": "Deja (ديجا)",
+    "audioFilename": null,
+    "wordSet": "expansion",
+    "spanish": "Ya",
+    "italian": "Già",
+    "english": "Already"
+  },
+  {
+    "id": "nver",
+    "hanzi": "女儿",
+    "pinyin": "nǚ ér",
+    "tones": [
+      3,
+      2
+    ],
+    "category": "tone",
+    "focus": "3+2 声调组合",
+    "french": "Fille",
+    "darija": "Bent (بنت)",
+    "audioFilename": null,
+    "wordSet": "assessment",
+    "spanish": "Hija",
+    "italian": "Figlia",
+    "english": "Daughter"
+  },
+  {
+    "id": "qichuang",
+    "hanzi": "起床",
+    "pinyin": "qǐ chuáng",
+    "tones": [
+      3,
+      2
+    ],
+    "category": "tone",
+    "focus": "3+2 声调组合",
+    "french": "Se lever",
+    "darija": "Nad (ناض)",
+    "audioFilename": null,
+    "wordSet": "expansion",
+    "spanish": "Levantarse",
+    "italian": "Alzarsi",
+    "english": "Get up"
+  },
+  {
+    "id": "xiaoshi",
+    "hanzi": "小时",
+    "pinyin": "xiǎo shí",
+    "tones": [
+      3,
+      2
+    ],
+    "category": "tone",
+    "focus": "3+2 声调组合",
+    "french": "Heure",
+    "darija": "Saa (ساعة)",
+    "audioFilename": null,
+    "wordSet": "expansion",
+    "spanish": "Hora",
+    "italian": "Ora",
+    "english": "Hour"
+  },
+  {
+    "id": "lvyou",
+    "hanzi": "旅游",
+    "pinyin": "lǚ yóu",
+    "tones": [
+      3,
+      2
+    ],
+    "category": "tone",
+    "focus": "3+2 声调组合",
+    "french": "Voyager",
+    "darija": "Safer (سافر)",
+    "audioFilename": null,
+    "wordSet": "expansion",
+    "spanish": "Viajar",
+    "italian": "Viaggiare",
+    "english": "Travel"
+  },
+  {
+    "id": "shuiguo",
+    "hanzi": "水果",
+    "pinyin": "shuǐ guǒ",
+    "tones": [
+      3,
+      3
+    ],
+    "category": "tone",
+    "focus": "3+3 声调组合",
+    "french": "Fruit",
+    "darija": "Fakiya (فاكية)",
+    "audioFilename": null,
+    "wordSet": "expansion",
+    "spanish": "Fruta",
+    "italian": "Frutta",
+    "english": "Fruit"
+  },
+  {
+    "id": "shoubiao",
+    "hanzi": "手表",
+    "pinyin": "shǒu biǎo",
+    "tones": [
+      3,
+      3
+    ],
+    "category": "tone",
+    "focus": "3+3 声调组合",
+    "french": "Montre",
+    "darija": "Magana (مڭانة)",
+    "audioFilename": null,
+    "wordSet": "expansion",
+    "spanish": "Reloj",
+    "italian": "Orologio",
+    "english": "Watch"
+  },
+  {
+    "id": "keyi",
+    "hanzi": "可以",
+    "pinyin": "kě yǐ",
+    "tones": [
+      3,
+      3
+    ],
+    "category": "tone",
+    "focus": "3+3 声调组合",
+    "french": "Pouvoir",
+    "darija": "Yemken (يمكن)",
+    "audioFilename": null,
+    "wordSet": "expansion",
+    "spanish": "Poder",
+    "italian": "Potere",
+    "english": "Can"
+  },
+  {
+    "id": "suoyi",
+    "hanzi": "所以",
+    "pinyin": "suǒ yǐ",
+    "tones": [
+      3,
+      3
+    ],
+    "category": "tone",
+    "focus": "3+3 声调组合",
+    "french": "Donc",
+    "darija": "Dakchi alach (داكشي علاش)",
+    "audioFilename": null,
+    "wordSet": "expansion",
+    "spanish": "Por eso",
+    "italian": "Quindi",
+    "english": "So"
+  },
+  {
+    "id": "mifan",
+    "hanzi": "米饭",
+    "pinyin": "mǐ fàn",
+    "tones": [
+      3,
+      4
+    ],
+    "category": "tone",
+    "focus": "3+4 声调组合",
+    "french": "Riz",
+    "darija": "Rouz (روز)",
+    "audioFilename": null,
+    "wordSet": "expansion",
+    "spanish": "Arroz",
+    "italian": "Riso",
+    "english": "Rice"
+  },
+  {
+    "id": "zaofan",
+    "hanzi": "早饭",
+    "pinyin": "zǎo fàn",
+    "tones": [
+      3,
+      4
+    ],
+    "category": "tone",
+    "focus": "3+4 声调组合",
+    "french": "Petit-déjeuner",
+    "darija": "Ftour (فطور)",
+    "audioFilename": null,
+    "wordSet": "expansion",
+    "spanish": "Desayuno",
+    "italian": "Colazione",
+    "english": "Breakfast"
+  },
+  {
+    "id": "zhunbei",
+    "hanzi": "准备",
+    "pinyin": "zhǔn bèi",
+    "tones": [
+      3,
+      4
+    ],
+    "category": "tone",
+    "focus": "3+4 声调组合",
+    "french": "Préparer",
+    "darija": "Wejjed (وجد)",
+    "audioFilename": null,
+    "wordSet": "expansion",
+    "spanish": "Preparar",
+    "italian": "Preparare",
+    "english": "Prepare"
+  },
+  {
+    "id": "jiudian",
+    "hanzi": "酒店",
+    "pinyin": "jiǔ diàn",
+    "tones": [
+      3,
+      4
+    ],
+    "category": "tone",
+    "focus": "3+4 声调组合",
+    "french": "Hôtel",
+    "darija": "Otel (أوطيل)",
+    "audioFilename": null,
+    "wordSet": "expansion",
+    "spanish": "Hotel",
+    "italian": "Albergo",
+    "english": "Hotel"
+  },
+  {
+    "id": "mianbao",
+    "hanzi": "面包",
+    "pinyin": "miàn bāo",
+    "tones": [
+      4,
+      1
+    ],
+    "category": "tone",
+    "focus": "4+1 声调组合",
+    "french": "Pain",
+    "darija": "Khobz (خبز)",
+    "audioFilename": null,
+    "wordSet": "expansion",
+    "spanish": "Pan",
+    "italian": "Pane",
+    "english": "Bread"
+  },
+  {
+    "id": "shangban",
+    "hanzi": "上班",
+    "pinyin": "shàng bān",
+    "tones": [
+      4,
+      1
+    ],
+    "category": "tone",
+    "focus": "4+1 声调组合",
+    "french": "Aller au travail",
+    "darija": "Mcha l lkhedma (مشى للخدمة)",
+    "audioFilename": null,
+    "wordSet": "expansion",
+    "spanish": "Ir a trabajar",
+    "italian": "Andare al lavoro",
+    "english": "Go to work"
+  },
+  {
+    "id": "xiaban",
+    "hanzi": "下班",
+    "pinyin": "xià bān",
+    "tones": [
+      4,
+      1
+    ],
+    "category": "tone",
+    "focus": "4+1 声调组合",
+    "french": "Finir le travail",
+    "darija": "Kmmel lkhedma (كمل الخدمة)",
+    "audioFilename": null,
+    "wordSet": "expansion",
+    "spanish": "Salir del trabajo",
+    "italian": "Finire di lavorare",
+    "english": "Finish work"
+  },
+  {
+    "id": "dajia",
+    "hanzi": "大家",
+    "pinyin": "dà jiā",
+    "tones": [
+      4,
+      1
+    ],
+    "category": "tone",
+    "focus": "4+1 声调组合",
+    "french": "Tout le monde",
+    "darija": "Koulchi (كلشي)",
+    "audioFilename": null,
+    "wordSet": "expansion",
+    "spanish": "Todos",
+    "italian": "Tutti",
+    "english": "Everyone"
+  },
+  {
+    "id": "wenti",
+    "hanzi": "问题",
+    "pinyin": "wèn tí",
+    "tones": [
+      4,
+      2
+    ],
+    "category": "tone",
+    "focus": "4+2 声调组合",
+    "french": "Question",
+    "darija": "Sou'al (سؤال)",
+    "audioFilename": null,
+    "wordSet": "expansion",
+    "spanish": "Pregunta",
+    "italian": "Domanda",
+    "english": "Question"
+  },
+  {
+    "id": "daxue",
+    "hanzi": "大学",
+    "pinyin": "dà xué",
+    "tones": [
+      4,
+      2
+    ],
+    "category": "tone",
+    "focus": "4+2 声调组合",
+    "french": "Université",
+    "darija": "Jami3a (جامعة)",
+    "audioFilename": null,
+    "wordSet": "expansion",
+    "spanish": "Universidad",
+    "italian": "Università",
+    "english": "University"
+  },
+  {
+    "id": "shangxue",
+    "hanzi": "上学",
+    "pinyin": "shàng xué",
+    "tones": [
+      4,
+      2
+    ],
+    "category": "tone",
+    "focus": "4+2 声调组合",
+    "french": "Aller à l'école",
+    "darija": "Mcha l lmadrasa (مشى للمدرسة)",
+    "audioFilename": null,
+    "wordSet": "expansion",
+    "spanish": "Ir a la escuela",
+    "italian": "Andare a scuola",
+    "english": "Go to school"
+  },
+  {
+    "id": "waiguo",
+    "hanzi": "外国",
+    "pinyin": "wài guó",
+    "tones": [
+      4,
+      2
+    ],
+    "category": "tone",
+    "focus": "4+2 声调组合",
+    "french": "Pays étranger",
+    "darija": "Lkharij (الخارج)",
+    "audioFilename": null,
+    "wordSet": "expansion",
+    "spanish": "País extranjero",
+    "italian": "Paese straniero",
+    "english": "Foreign country"
+  },
+  {
+    "id": "diannao",
+    "hanzi": "电脑",
+    "pinyin": "diàn nǎo",
+    "tones": [
+      4,
+      3
+    ],
+    "category": "tone",
+    "focus": "4+3 声调组合",
+    "french": "Ordinateur",
+    "darija": "Pisi (بيسي)",
+    "audioFilename": null,
+    "wordSet": "set2",
+    "spanish": "Ordenador",
+    "italian": "Computer",
+    "english": "Computer"
+  },
+  {
+    "id": "dianying",
+    "hanzi": "电影",
+    "pinyin": "diàn yǐng",
+    "tones": [
+      4,
+      3
+    ],
+    "category": "tone",
+    "focus": "4+3 声调组合",
+    "french": "Film",
+    "darija": "Film (فيلم)",
+    "audioFilename": null,
+    "wordSet": "expansion",
+    "spanish": "Película",
+    "italian": "Film",
+    "english": "Movie"
+  },
+  {
+    "id": "hanyu",
+    "hanzi": "汉语",
+    "pinyin": "hàn yǔ",
+    "tones": [
+      4,
+      3
+    ],
+    "category": "tone",
+    "focus": "4+3 声调组合",
+    "french": "Chinois (langue)",
+    "darija": "Chinwiya (الشينوية)",
+    "audioFilename": null,
+    "wordSet": "expansion",
+    "spanish": "Chino (idioma)",
+    "italian": "Cinese (lingua)",
+    "english": "Chinese (language)"
+  },
+  {
+    "id": "ziji",
+    "hanzi": "自己",
+    "pinyin": "zì jǐ",
+    "tones": [
+      4,
+      3
+    ],
+    "category": "tone",
+    "focus": "4+3 声调组合",
+    "french": "Soi-même",
+    "darija": "Rassi (راسي)",
+    "audioFilename": null,
+    "wordSet": "set1",
+    "spanish": "Uno mismo",
+    "italian": "Se stesso",
+    "english": "Oneself"
+  },
+  {
     "id": "xianzai",
     "hanzi": "现在",
     "pinyin": "xiàn zài",
@@ -134,7 +1928,7 @@
       4
     ],
     "category": "tone",
-    "focus": "4+4 连调（高频词）",
+    "focus": "4+4 声调组合",
     "french": "Maintenant",
     "darija": "Daba (دابا)",
     "audioFilename": null,
@@ -152,7 +1946,7 @@
       4
     ],
     "category": "tone",
-    "focus": "4+4 连调（高频词）",
+    "focus": "4+4 声调组合",
     "french": "Télévision",
     "darija": "Talfaza (تلفزة)",
     "audioFilename": null,
@@ -160,24 +1954,6 @@
     "spanish": "Televisión",
     "italian": "Televisione",
     "english": "Television"
-  },
-  {
-    "id": "sushe",
-    "hanzi": "宿舍",
-    "pinyin": "sù shè",
-    "tones": [
-      4,
-      4
-    ],
-    "category": "tone",
-    "focus": "4+4 连调（高频词）",
-    "french": "Dortoir",
-    "darija": "Dakhiliya (داخلية)",
-    "audioFilename": null,
-    "wordSet": "assessment",
-    "spanish": "Residencia de estudiantes",
-    "italian": "Dormitorio",
-    "english": "Dormitory"
   },
   {
     "id": "hanzi",
@@ -188,7 +1964,7 @@
       4
     ],
     "category": "tone",
-    "focus": "4+4 连调（高频词）",
+    "focus": "4+4 声调组合",
     "french": "Caractère chinois",
     "darija": "7arf sini (حرف صيني)",
     "audioFilename": null,
@@ -198,94 +1974,22 @@
     "english": "Chinese character"
   },
   {
-    "id": "heshui",
-    "hanzi": "喝水",
-    "pinyin": "hē shuǐ",
+    "id": "yundong",
+    "hanzi": "运动",
+    "pinyin": "yùn dòng",
     "tones": [
-      1,
-      3
+      4,
+      4
     ],
     "category": "tone",
-    "focus": "1+3 连调（调域跨度）",
-    "french": "Boire de l'eau",
-    "darija": "Chreb lma (شرب الما)",
+    "focus": "4+4 声调组合",
+    "french": "Sport",
+    "darija": "Sport (سبور)",
     "audioFilename": null,
-    "wordSet": "assessment",
-    "spanish": "Beber agua",
-    "italian": "Bere acqua",
-    "english": "Drink water"
-  },
-  {
-    "id": "shenti",
-    "hanzi": "身体",
-    "pinyin": "shēn tǐ",
-    "tones": [
-      1,
-      3
-    ],
-    "category": "tone",
-    "focus": "1+3 连调（调域跨度）",
-    "french": "Corps",
-    "darija": "Jassad (جسد)",
-    "audioFilename": null,
-    "wordSet": "set1",
-    "spanish": "Cuerpo",
-    "italian": "Corpo",
-    "english": "Body"
-  },
-  {
-    "id": "jingli",
-    "hanzi": "经理",
-    "pinyin": "jīng lǐ",
-    "tones": [
-      1,
-      3
-    ],
-    "category": "tone",
-    "focus": "1+3 连调（调域跨度）",
-    "french": "Directeur",
-    "darija": "Modir (مدير)",
-    "audioFilename": null,
-    "wordSet": "set2",
-    "spanish": "Gerente",
-    "italian": "Direttore",
-    "english": "Manager"
-  },
-  {
-    "id": "yisheng",
-    "hanzi": "医生",
-    "pinyin": "yī shēng",
-    "tones": [
-      1,
-      1
-    ],
-    "category": "tone",
-    "focus": "1+1（基准对照组，平移）",
-    "french": "Médecin",
-    "darija": "Tbib (طبيب)",
-    "audioFilename": null,
-    "wordSet": "set1",
-    "spanish": "Médico",
-    "italian": "Medico",
-    "english": "Doctor"
-  },
-  {
-    "id": "qingchu",
-    "hanzi": "清楚",
-    "pinyin": "qīng chu",
-    "tones": [
-      1,
-      5
-    ],
-    "category": "tone",
-    "focus": "Q(强气流舌面音)",
-    "french": "Clair",
-    "darija": "Wade7 (واضح)",
-    "audioFilename": null,
-    "wordSet": "set1",
-    "spanish": "Claro",
-    "italian": "Chiaro",
-    "english": "Clear"
+    "wordSet": "expansion",
+    "spanish": "Deporte",
+    "italian": "Sport",
+    "english": "Sport"
   },
   {
     "id": "xiuxi",
@@ -296,85 +2000,13 @@
       5
     ],
     "category": "tone",
-    "focus": "X(无气流舌面音)",
+    "focus": "1+轻声",
     "french": "Se reposer",
     "darija": "Rta7 (رتاح)",
     "audioFilename": null,
-    "wordSet": "set2",
+    "wordSet": "expansion",
     "spanish": "Descansar",
     "italian": "Riposare",
     "english": "Rest"
-  },
-  {
-    "id": "ziji",
-    "hanzi": "自己",
-    "pinyin": "zì jǐ",
-    "tones": [
-      4,
-      3
-    ],
-    "category": "tone",
-    "focus": "Z(不送气舌尖前音)",
-    "french": "Soi-même",
-    "darija": "Rassi (راسي)",
-    "audioFilename": null,
-    "wordSet": "set1",
-    "spanish": "Uno mismo",
-    "italian": "Se stesso",
-    "english": "Oneself"
-  },
-  {
-    "id": "canjia",
-    "hanzi": "参加",
-    "pinyin": "cān jiā",
-    "tones": [
-      1,
-      1
-    ],
-    "category": "tone",
-    "focus": "C(送气舌尖前音)",
-    "french": "Participer",
-    "darija": "Charek (شارك)",
-    "audioFilename": null,
-    "wordSet": "set2",
-    "spanish": "Participar",
-    "italian": "Partecipare",
-    "english": "Take part"
-  },
-  {
-    "id": "zaocan",
-    "hanzi": "早餐",
-    "pinyin": "zǎo cān",
-    "tones": [
-      3,
-      1
-    ],
-    "category": "tone",
-    "focus": "Z+C 混合高难组",
-    "french": "Petit-déjeuner",
-    "darija": "Ftour (فطور)",
-    "audioFilename": null,
-    "wordSet": "set2",
-    "spanish": "Desayuno",
-    "italian": "Colazione",
-    "english": "Breakfast"
-  },
-  {
-    "id": "xiangxin",
-    "hanzi": "相信",
-    "pinyin": "xiāng xìn",
-    "tones": [
-      1,
-      4
-    ],
-    "category": "tone",
-    "focus": "X+X 混合高难组",
-    "french": "Croire",
-    "darija": "Tiyeq (تيق)",
-    "audioFilename": null,
-    "wordSet": "assessment",
-    "spanish": "Creer",
-    "italian": "Credere",
-    "english": "Believe"
   }
 ]

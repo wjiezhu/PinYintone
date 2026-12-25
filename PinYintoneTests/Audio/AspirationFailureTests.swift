@@ -49,12 +49,12 @@ final class AspirationFailureTests: XCTestCase {
         XCTAssertEqual(recorder.startCount, 0, "换词、进页面都不开麦，点了开始才录")
     }
 
-    /// 词集区分：3 个送气 + 3 个不送气，声母与词的第一个字拼音一致
+    /// 词集区分：5 个送气 + 5 个不送气（c/z 在 HSK 一、二级里配不成对，暂不设），声母与词的第一个字拼音一致
     func testCorpusMarksAspiratedAndUnaspiratedWords() throws {
         let words = CorpusLoader.shared.lexemes(in: .aspiration)
         let targets = try words.map { try XCTUnwrap($0.aspirationTarget, $0.id) }
-        XCTAssertEqual(Set(targets.filter(\.aspirated).map(\.initial)), ["p", "t", "k"])
-        XCTAssertEqual(Set(targets.filter { !$0.aspirated }.map(\.initial)), ["b", "d", "g"])
+        XCTAssertEqual(Set(targets.filter(\.aspirated).map(\.initial)), ["p", "t", "k", "ch", "q"])
+        XCTAssertEqual(Set(targets.filter { !$0.aspirated }.map(\.initial)), ["b", "d", "g", "zh", "j"])
         for w in words {
             XCTAssertTrue(w.pinyin.hasPrefix(w.aspirationTarget!.initial), w.id)
         }
@@ -77,7 +77,7 @@ final class AspirationFailureTests: XCTestCase {
         let (vm, recorder) = make()
         load(vm, aspirated: false)
         await run(vm, recorder, seconds: 0.3)
-        XCTAssertEqual(vm.passed, true, "没有爆破：不送气音就该这样")
+        XCTAssertEqual(vm.passed, true, "没有强气流：不送气音就该这样")
         await run(vm, recorder, seconds: 0.9)
         XCTAssertEqual(vm.passed, false, "气流太强：不送气音不通过")
     }

@@ -13,13 +13,13 @@ class CorpusTest {
     @Test
     fun readsSharedCorpus() {
         val tone = corpus.orderedPool(LexemeCategory.TONE)
-        assertEquals(14, tone.size)
-        assertEquals(6, corpus.orderedPool(LexemeCategory.ASPIRATION).size)
+        assertEquals(65, tone.size)
+        assertEquals(40, corpus.orderedPool(LexemeCategory.ASPIRATION).size)
         assertEquals("yisheng", tone.first().id)
         assertEquals(listOf(1, 1), tone.first().tones)
         // 目前没有母语者录音：参照全部用理想轮廓
         assertTrue(corpus.lexemes.all { it.audioFilename == null })
-        assertEquals(listOf("xiangxin", "heshui", "sushe", "hanzi"), corpus.assessmentPool().map { it.id })
+        assertEquals(listOf("zhongwu", "xuexi", "nver", "hanzi"), corpus.assessmentPool().map { it.id })
     }
 
     /** 固定词序与 Swift `CorpusLoader.toneOrder` 逐项相同 */

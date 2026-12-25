@@ -207,7 +207,7 @@ def test_field_protocol_lexicon_must_match(db):
 def test_shipped_field_protocol_is_consistent():
     """仓库里随 App 发布的协议：测试词与训练词不重叠、都在研究词库里。"""
     version, protocol, _ = load_field_protocol(DEFAULT_FIELD_PROTOCOL)
-    assert version == "field-1.0"
+    assert version == "field-1.1"
     test, train = protocol["test_lexeme_version_ids"], protocol["training_lexeme_version_ids"]
     assert test and train and not set(test) & set(train)
 
