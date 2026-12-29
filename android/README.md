@@ -2,9 +2,20 @@
 
 原生 Kotlin + Jetpack Compose。与 iOS 版同仓库；后端共用 `backend/`。
 
-当前阶段：**评分核心**（已用 Swift 版对照数据锁住）+ **声调普通练习与可选自测**（录音链路、界面、本地存储）
-+ **直接分发准备**（正式签名、新版本提示、诊断信息页）。
-登录、上传同步、研究流程、送气练习、自由文本、教师端都还没做。
+当前版本 0.2.1（versionCode 3）。
+
+| 部分 | 状态 |
+|------|------|
+| 评分核心、声调普通练习与可选自测 | 已实现；评分用 Swift 对照数据锁住 |
+| 登录（选语言 → 邮箱验证码 / Google） | 已实现；Google 按钮只在构建时给了 client id 且手机有 Play 服务时出现 |
+| 首页、送气练习、自由文本、我的词条、学习记录、设置 | 已实现；自由文本需要 Android 10+ |
+| 练习记录上传同步 | 已实现 |
+| 研究采集 | **只有 core 逻辑**。知情同意与问卷页面还是占位页，所以 Android 上还不能参加研究 |
+| 现场实测（前测 → 训练 → 后测）、教师端 | 没做 |
+
+> **验证状态**：本版本还没有真机验证记录。提交说明里记录的验证都在模拟器上（0.2.0：API 37 走通登录、
+> 三类练习与上传；正式包在 API 26 / 37 上安装成功），模拟器里没有人声。登录、送气、自由文本、
+> 研究采集与同步没有单元测试；CI 不构建也不测试 Android。
 
 ## 工程结构
 
@@ -20,6 +31,7 @@ android/
 │       │   ├── F0Extractor.kt        ← F0Extractor.swift（YIN / clean / 带下限的 normalize）
 │       │   ├── DTWAnalyzer.kt        ← DTWAnalyzer.swift（含 FeedbackGrade）
 │       │   ├── ToneDirectionGate.kt  ← ToneDirectionGate.swift
+│       │   ├── ToneContourSpanGate.kt ← ToneContourSpanGate.swift
 │       │   ├── AspirationDetector.kt ← AspirationDetector.swift
 │       │   ├── ToneContour.kt        ← ToneContour.swift
 │       │   ├── ReferenceShaper.kt    ← SpeechService.swift 的参照整形
@@ -32,7 +44,14 @@ android/
 │       │   ├── TrainingRecord.kt      ← SyncDTOs.swift 的 TrainingSessionDTO（键名有测试核对）
 │       │   ├── RecordSchema.kt        ← RecordSchema.swift / TrainingPhase / FeedbackStyle
 │       │   ├── FeedbackScore.kt       ← FeedbackResult.score（百分制显示分）
-│       │   └── ChartGeometry.kt       ← ModeB_F0WaveformView 的取点
+│       │   ├── ChartGeometry.kt       ← ModeB_F0WaveformView 的取点
+│       │   ├── AspirationSession.kt   # 送气练习（关卡 1）
+│       │   ├── FreeWordSession.kt     # 自由文本逐词练习（关卡 3）
+│       │   └── HistoryEntry.kt / SavedWords.kt # 学习记录、我的词条
+│       ├── account/Account.kt         # 本机账号模型、邮箱规范化、登录请求体
+│       ├── research/                  # 研究采集：门禁、纳入、问卷、日志、上传
+│       ├── sync/SyncPayloads.kt       # 送气与自由文本的上行请求体
+│       ├── text/PinyinTones.kt
 │       ├── corpus/Corpus.kt           ← CorpusLoader.swift / Lexeme.swift
 │       ├── theme/ThemeTokens.kt       ← Theme.swift 的色值（有测试逐个核对）+ 对比度计算
 │       └── json/Json.kt
@@ -41,8 +60,14 @@ android/
     └── src/main/java/joy/pinyintone/app/
         ├── audio/AudioRecorder.kt   # AudioRecord → PcmChunker → AudioFramer → YIN
         ├── audio/SamplePlayer.kt    # 「听示范」（系统 TTS，只播放）
-        ├── data/Storage.kt          # Room（training_records）+ SharedPreferences
-        └── ui/…                     # 主题、练习页、自测、曲线、颜色模式
+        ├── account/                 # 登录、改名、退出、删除账号；Google 登录
+        ├── data/Storage.kt          # Room（声调 / 送气 / 自由文本三张表）+ SharedPreferences
+        ├── locale/AppLocale.kt      # App 内选择界面语言
+        ├── net/ApiClient.kt         # HttpURLConnection，不引网络库
+        ├── research/                # 研究状态按账号落盘
+        ├── sync/SyncService.kt      # 练习记录上传
+        ├── text/ChineseText.kt      # ICU 分词与转拼音（API 29+）
+        └── ui/…                     # 首页、各练习、记录、设置、登录；research/ 还是占位页
 ```
 
 命名、结构、注释尽量与 Swift 一一对应，每个文件头注明对应的 Swift 文件。**改评分要两边一起改**，
@@ -53,13 +78,13 @@ android/
 | 内容 | 源头 | Android 怎么拿 |
 |------|------|----------------|
 | 语料 | `PinYintone/Resources/Corpus/lexemes.json` | 构建时 `copySharedCorpus` 复制进 assets；core 测试直接读 |
-| 界面文字（中英法阿西） | `PinYintone/Resources/Localizations/*/Localizable.strings` | 构建时 `generateIosStrings` 按 `app/ios-strings.keys` 生成 `strings_ios.xml`；缺译或占位符不一致即构建失败 |
+| 界面文字（中英法阿西意） | `PinYintone/Resources/Localizations/*/Localizable.strings` | 构建时 `generateIosStrings` 按 `app/ios-strings.keys` 生成 `strings_ios.xml`；缺译或占位符不一致即构建失败 |
 | 颜色 token | `PinYintone/Core/UI/Theme.swift` | 色值抄在 `ThemeTokens.kt`，测试解析 Theme.swift 逐个核对 |
 | 词序、记录字段、schemaVersion | `CorpusLoader.swift` / `SyncDTOs.swift` / `RecordSchema.swift` | 抄在 Kotlin 里，测试解析 Swift 文件核对 |
 
-Android 独有的文字（TTS 没有中文语音时的提示等）写在 `app/src/main/res/values*/strings.xml`，五种语言（英、中、法、阿、西）都要写。
+Android 独有的文字（TTS 没有中文语音时的提示等）写在 `app/src/main/res/values*/strings.xml`，六种语言（英、中、法、阿、西、意）都要写。
 
-## 声调练习（本阶段）
+## 声调练习
 
 - **录音**：`AudioRecord`，单声道 PCM16，音源 `VOICE_RECOGNITION`。优先 16 kHz；初始化失败就用硬件采样率，
   由 `Resampler` 降到 16 kHz。之后与 iOS 同一条路：1600 采样一片 → 帧化 512 / 128 → YIN。
@@ -71,12 +96,19 @@ Android 独有的文字（TTS 没有中文语音时的提示等）写在 `app/sr
 - **参照曲线**：词条有 `audioFilename` 时读 `assets/reference/<文件名>`（16 kHz WAV，`ReferenceShaper.f0Track`，
   不做下倾矫正），记 `reference_type = real`；没有就用理想轮廓，记 `ideal`。**不用系统 TTS 生成评分参照**。
 - **听示范**：系统 TextToSpeech，只播放。没有中文语音时提示并给出系统设置入口。
-  「示范开始播放」只在引擎的 `onStart` 回调里报（研究事件以后挂在这里）。
+  「示范开始播放」只在引擎的 `onStart` 回调里报（研究事件也在这里记）。
 - **两种显示模式**：曲线（默认）/ 颜色，学习者随时切换，录音中禁用；通关标准一致，只影响记录里的 `feedbackMode`。
 - **自测**：右上角菜单里主动开始，可随时退出；录完不显示任何分数、等级、颜色、曲线、示范或建议，后台照常算分入库
   （`phase = self_test`、`feedbackMode = null`、`assessmentSetVersion = assess-v1`）。
-- **本地存储**：Room 表 `training_records`，列与 iOS 上报的 `TrainingSessionDTO` 一一对应，`synced = false`。本阶段不上传。
+- **本地存储**：Room 表 `training_records`，列与 iOS 上报的 `TrainingSessionDTO` 一一对应，另加 `accountKey`（产生它的账号）；落库时 `synced = false`。
 - **阿拉伯语界面**：汉字、拼音、曲线、颜色模式的音节格、操作栏、分数强制左到右，其余随系统镜像。
+
+## 登录与同步
+
+- **登录**：服务端确认后才有本机账号。Google 登录要在构建时给 Web client id：`-Ppt.googleServerClientId=...`，
+  或 `android/local.properties` 的 `pinyintone.googleServerClientId`；后端的 `GOOGLE_CLIENT_IDS` 里也要有它。
+- **同步**：练完即传，只传当前账号的记录；失败的留在本机，回到前台或联网恢复时重试。
+  登录之前产生的记录（`accountKey` 为空）不上传。原始录音从不上传。
 
 ## 环境
 
@@ -216,7 +248,8 @@ CLAUDE.md 是两端共同的约束，本工程全部继承（不在这里改 CLA
   全一声词首末下滑 > 3 半音不通关；送气底噪 + 15 dB、触发率 ≥ 0.6。`ScoringGoldenTest.lockedParametersMatchSwift` 会核对。
 - **禁止 44.1 / 48 kHz 采样**（禁令 1）；录音时让硬件跑原生采样率，再自己降到 16 kHz（对应 iOS 禁令 12 的思路）
 - **零第三方依赖**（禁令 5）：只用 Kotlin 标准库、AndroidX / Compose、测试用 JUnit；评分不引任何库
-- **归一化下限不得删、不得改成固定 Hz**（禁令 13 / 14）；**闸门喂原始 Hz**、**只管全一声的词**（禁令 15 / 16）
+- **归一化下限不得删、不得改成固定 Hz**（禁令 13 / 14）；**两道闸门都喂原始 Hz**（禁令 15）；
+  走向闸门只管全一声的词（禁令 16），走势幅度闸门只管含二 / 三 / 四声的词（禁令 31）
 - **技术性失败不计入成绩**（禁令 9）：`ToneScorer` 返回 `TechnicalRetry`，没有分数与等级；
   旧业务表写哨兵 `dtwScore = -1` / `grade = "n/a"`，**不写 0**；研究表写 NULL（禁令 23）
 - **录音启动失败不得静默**（禁令 11）
@@ -228,5 +261,5 @@ CLAUDE.md 是两端共同的约束，本工程全部继承（不在这里改 CLA
 - 界面：颜色只用语义 token、参考曲线实线 / 学习者曲线虚线、横轴不按音节分段（禁令 24 / 25）
 - `schemaVersion` / `appVersion` 随每条记录上报，语义与 iOS 相同
 
-Android 自己的约定（已定方案）：最低 API 26；ICU 拼音与分词只在 API 29+ 用，自由文本关卡在 Android 10 以下不显示；
-只用 Google 登录；第一版不做教师端。
+Android 自己的约定（已定方案）：最低 API 26；ICU 拼音与分词只在 API 29+ 用，Android 10 以下打开自由文本时说明原因；
+登录用邮箱验证码或 Google；第一版不做教师端。
