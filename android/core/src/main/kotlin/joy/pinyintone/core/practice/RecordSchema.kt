@@ -57,4 +57,4 @@ enum class FeedbackStyle(val rawValue: String) {
 }
 
 /** 自测词集版本，随自测记录上报（与 iOS `AssessmentSet.version` 相同） */
-const val ASSESSMENT_SET_VERSION = "assess-v1"
+const val ASSESSMENT_SET_VERSION = "assess-v2"

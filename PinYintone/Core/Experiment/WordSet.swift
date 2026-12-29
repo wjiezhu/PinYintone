@@ -12,6 +12,8 @@ nonisolated enum WordSet: String, Codable, CaseIterable {
     case set1
     case set2
     case assessment
+    /// 2026-11 扩充的词。不属于当年的两个训练词集，也不进自测词集；只在普通练习里出现
+    case expansion
 
     /// 训练池所含的词集标签（合并遍历，不再分块）
     static var trainingSets: [WordSet] { [.set1, .set2] }
@@ -23,5 +25,6 @@ nonisolated enum WordSet: String, Codable, CaseIterable {
 nonisolated enum AssessmentSet {
     /// 测试词集版本号，随每条记录上报。
     /// **改动测试词集内容必须同时递增该版本号**，否则跨版本的前后测数据不可比。
-    static let version = "assess-v1"
+    /// assess-v2（2026-12-02）：随 lex-2026.12-draft 改为 中午、学习、女儿、汉字
+    static let version = "assess-v2"
 }

@@ -40,13 +40,18 @@ final class ResearchLexiconTests: XCTestCase {
         XCTAssertEqual(ids.count, Set(ids).count)
     }
 
-    /// 正式采集要求全部词条经核对（字典 §6）：lex-2026.10 由研究者 2026-10-14 确认。
-    /// 词表版本不得带 draft——服务端冻结正式配置时会拒绝。
-    func testShippedLexiconIsApprovedForFormalCollection() {
-        XCTAssertEqual(ResearchLexicon.lexiconVersion, "lex-2026.10")
-        XCTAssertFalse(ResearchLexicon.lexiconVersion?.contains("draft") ?? true)
+    /// lex-2026.12-draft（2026-12-02）：只用《HSK考试大纲》（2025）一、二级词。
+    /// 旧词表里仍在新范围、内容没变的词沿用原版本编号与核对状态；其中研究者 2026-10-14 核对过的 10 个保持已核对，
+    /// 其余词还没有逐词核对：词表版本带 draft（服务端因此不会冻结成正式配置），新词不得标成已核对——**核对只能由研究者本人做**。
+    func testOnlyResearcherReviewedWordsAreApproved() {
+        XCTAssertEqual(ResearchLexicon.lexiconVersion, "lex-2026.12-draft")
+        let reviewed: Set<String> = ["dianshi", "gaosu", "hanzi", "kaoshi", "paobu", "shenti", "xianzai", "xiuxi", "yisheng", "ziji"]
         for lex in CorpusLoader.shared.loadLexemes() {
-            XCTAssertTrue(ResearchLexicon.isApproved(lex.id), "\(lex.hanzi)(\(lex.id)) 未标记为已核对")
+            XCTAssertEqual(ResearchLexicon.isApproved(lex.id), reviewed.contains(lex.id),
+                           "\(lex.hanzi)(\(lex.id)) 的核对状态不对")
         }
+        XCTAssertEqual(ResearchLexicon.versionID(for: "paobu"), "c5184b45-4e86-4d92-9aae-d4dc67f2dfb1",
+                       "已冻结词条的版本编号不得变")
+        XCTAssertEqual(ResearchLexicon.versionID(for: "yisheng"), "bb25b3d5-6be2-4ddb-b6e7-868f6c01d1ce")
     }
 }

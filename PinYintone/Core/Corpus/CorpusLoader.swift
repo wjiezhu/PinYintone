@@ -1,6 +1,9 @@
 import Foundation
 
-/// 语料库加载器：从 Bundle 读取 Resources/Corpus/lexemes.json，按关卡类别顺序循环取词。
+/// 语料库加载器：从 Bundle 读取 Resources/Corpus/lexemes.json。
+///
+/// 2026-11-19 起练习的词**随机给出**（`nextLexeme`、`ToneSequencer.advance`）；
+/// `toneOrder` 只决定选词列表里的排列。下面是当年固定词序的由来，留作历史说明。
 ///
 /// 实验可比性（关卡 2）：
 /// - 关卡 2 走 `toneOrder` 定义的**固定词序**，所有学习者完全一致，
@@ -20,18 +23,30 @@ final class CorpusLoader {
     private let lexemes: [Lexeme]
     private var cursors: [LexemeCategory: Int] = [:]
 
+    /// 选词列表里的排列：按 16 种声调组合依次列出，最后是 1+轻声（lex-2026.12-draft）。
+    /// 2026-11-19 起练习随机出词，这个顺序不再决定练习的先后。以下为旧注释，留作历史说明：
     /// 关卡 2 固定词序（由易到难）。两组学习者按同一顺序推进。
     /// 依据：1+1 平调基准 → 轻声 → 单向调 → 调域跨度大的 1+3 →
     /// 先降后升的 3+1 / 4+3 → 全去声 4+4（最难，放最后避免开局劝退）。
     /// 未列入的 tone 词条按 JSON 原序追加在后，便于后续扩充语料。
     private static let toneOrder: [String] = [
-        "yisheng", "canjia",              // 1+1 基准平调
-        "xiuxi", "qingchu",               // 1+5 轻声
-        "xiangxin",                       // 1+4
-        "heshui", "shenti", "jingli",     // 1+3 调域跨度
-        "zaocan",                         // 3+1
-        "ziji",                           // 4+3
-        "xianzai", "dianshi", "sushe", "hanzi",  // 4+4 全去声（最难）
+        "yisheng", "jintian", "feiji", "gongsi",  // 1+1 声调组合
+        "zhongguo", "feichang", "jinnian", "jiaren",  // 1+2 声调组合
+        "shenti", "zhongwu", "jichang", "shangchang",  // 1+3 声调组合
+        "gaoxing", "gongzuo", "shangdian", "yiyuan",  // 1+4 声调组合
+        "mingtian", "zuotian", "shijian", "fangjian",  // 2+1 声调组合
+        "tongxue", "xuexi", "mingnian", "lanqiu",  // 2+2 声调组合
+        "niunai", "pingguo", "youyong", "menkou",  // 2+3 声调组合
+        "xuexiao", "yanse", "hongse", "menpiao",  // 2+4 声调组合
+        "laoshi", "shouji", "huoche", "yijing",  // 3+1 声调组合
+        "nver", "qichuang", "xiaoshi", "lvyou",  // 3+2 声调组合
+        "shuiguo", "shoubiao", "keyi", "suoyi",  // 3+3 声调组合
+        "mifan", "zaofan", "zhunbei", "jiudian",  // 3+4 声调组合
+        "mianbao", "shangban", "xiaban", "dajia",  // 4+1 声调组合
+        "wenti", "daxue", "shangxue", "waiguo",  // 4+2 声调组合
+        "diannao", "dianying", "hanyu", "ziji",  // 4+3 声调组合
+        "xianzai", "dianshi", "hanzi", "yundong",  // 4+4 声调组合
+        "xiuxi",  // 1+轻声
     ]
 
     private init() {
@@ -61,14 +76,31 @@ final class CorpusLoader {
         return ordered + remaining   // 未列入固定序的新词追加在后
     }
 
-    /// 按类别顺序循环返回下一词；该类别为空时返回占位词。
-    /// 游标持久化，冷启动续接（见类型注释）。
+    /// **随机**返回该类别的下一词（送气练习用）；该类别为空时返回占位词。
+    /// 一轮之内每个词出现一次，一轮走完换一轮新的顺序（`ShuffledOrder`）。
+    /// 游标是「已经给出过几个词」，持久化，冷启动接着同一轮往下走。
     func nextLexeme(category: LexemeCategory) -> Lexeme {
         let pool = orderedPool(category: category)
         guard !pool.isEmpty else { return Self.placeholder(category) }
-        let idx = (cursors[category] ?? 0) % pool.count
-        setCursor(idx + 1, for: category)
-        return pool[idx]
+        let step = max(cursors[category] ?? 0, 0)
+        let base = shuffleSeed(for: category)
+        let round = step / pool.count
+        var order = ShuffledOrder.permutation(count: pool.count, seed: base &+ round)
+        // 新一轮的头一个词不与上一轮的最后一个相同
+        if round > 0, pool.count > 1,
+           ShuffledOrder.permutation(count: pool.count, seed: base &+ round - 1).last == order[0] {
+            order.swapAt(0, 1)
+        }
+        setCursor(step + 1, for: category)
+        return pool[order[step % pool.count]]
+    }
+
+    private func shuffleSeed(for category: LexemeCategory) -> Int {
+        let key = "pt_corpus_shuffle_seed_\(category.rawValue)"
+        if let saved = UserDefaults.standard.object(forKey: key) as? Int { return saved }
+        let seed = ShuffledOrder.newSeed()
+        UserDefaults.standard.set(seed, forKey: key)
+        return seed
     }
 
     /// 当前游标在词表中的位置（1-based）与词表总数，供进度显示。
@@ -86,6 +118,30 @@ final class CorpusLoader {
 
     /// 前测 / 后测使用的固定测试词集
     func assessmentPool() -> [Lexeme] { tonePool(wordSet: .assessment) }
+
+    /// 已退出练习的旧词（lex-2026.10 / lex-2026.11-draft 有、lex-2026.12-draft 没有）。
+    /// 只用于学习记录页把旧记录的编号显示成汉字，**不参与出题**。
+    static let retiredHanzi: [String: String] = [
+        "bangzhu": "帮助", "tingdong": "听懂", "dengdai": "等待", "pijiu": "啤酒", "pixie": "皮鞋", "baozhi": "报纸",
+        "bingxiang": "冰箱", "banfa": "办法", "bianhua": "变化", "taiyang": "太阳", "tigao": "提高", "tongyi": "同意",
+        "tebie": "特别", "diyi": "第一", "dongwu": "动物", "dangran": "当然", "duanlian": "锻炼", "keneng": "可能",
+        "kuaile": "快乐", "kanjian": "看见", "kongtiao": "空调", "ganjing": "干净", "gongjin": "公斤", "ganmao": "感冒",
+        "guanxin": "关心", "cidian": "词典", "caidan": "菜单", "zuijin": "最近", "zuoye": "作业", "changge": "唱歌",
+        "chengshi": "城市", "zhaogu": "照顾", "zhengzai": "正在", "qiguai": "奇怪", "qingjia": "请假", "jijie": "季节",
+        "pashan": "爬山", "paidui": "排队", "guowai": "国外", "canguan": "参观", "congxiao": "从小", "cuowu": "错误",
+        "caise": "彩色", "zengjia": "增加", "ziyou": "自由", "zoulu": "走路", "zidian": "字典", "chifan": "吃饭",
+        "chenshan": "衬衫", "chidao": "迟到", "zhuyao": "主要", "zhoumo": "周末", "qifei": "起飞", "qishi": "其实",
+        "qiche": "汽车", "qiutian": "秋天", "jihui": "机会", "jiehun": "结婚", "jiejue": "解决", "jianmian": "见面",
+        "sushe": "宿舍", "heshui": "喝水", "jingli": "经理", "qingchu": "清楚", "canjia": "参加", "zaocan": "早餐",
+        "xiangxin": "相信", "xiangjiao": "香蕉", "huanying": "欢迎", "gongyuan": "公园", "xinwen": "新闻",
+        "turan": "突然", "qianbi": "铅笔", "heiban": "黑板", "shengri": "生日", "guojia": "国家", "nianqing": "年轻",
+        "yinhang": "银行", "huida": "回答", "liuxue": "留学", "nianji": "年级", "meiyou": "没有", "ruguo": "如果",
+        "erqie": "而且", "rongyi": "容易", "wenhua": "文化", "ranhou": "然后", "jiemu": "节目", "beijing": "北京",
+        "haochi": "好吃", "yiqian": "以前", "youming": "有名", "xizao": "洗澡", "liaojie": "了解", "bisai": "比赛",
+        "liwu": "礼物", "nuli": "努力", "manyi": "满意", "dangao": "蛋糕", "jiankang": "健康", "renzhen": "认真",
+        "fangxin": "放心", "miantiao": "面条", "lianxi": "练习", "ditu": "地图", "fuxi": "复习", "xiawu": "下午",
+        "zaijian": "再见",
+    ]
 
     /// 按 id 查找
     func lexeme(id: String) -> Lexeme? {
