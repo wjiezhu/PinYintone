@@ -16,6 +16,7 @@ object IosStrings {
         "fr" to "values-fr",
         "ar" to "values-ar",
         "es" to "values-es",
+        "it" to "values-it",
     )
 
 

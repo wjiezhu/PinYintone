@@ -31,6 +31,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import joy.pinyintone.app.R
+import joy.pinyintone.app.ui.common.ltr
 import joy.pinyintone.app.ui.theme.Pt
 import joy.pinyintone.app.update.UpdateChecker
 import joy.pinyintone.core.update.AppUpdate

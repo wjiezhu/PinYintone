@@ -39,6 +39,15 @@ class AspirationDetector {
         return decibels(frame) > thresholdDB
     }
 
+    /**
+     * 这一帧是否听得到声音（高于底噪 6 dB）。只用来区分「根本没出声」（技术失败）
+     * 与「出声了但没有喷气」（不送气音就该这样），**不参与送气判定**。
+     */
+    fun isAudible(frame: FloatArray): Boolean {
+        if (frame.isEmpty()) return false
+        return decibels(frame) > baselineDB + AUDIBLE_OFFSET_DB
+    }
+
     /** 计算一段帧序列的触发率（触发帧占比，0–1） */
     fun triggerRate(frames: List<FloatArray>): Float {
         if (frames.isEmpty()) return 0f
@@ -57,6 +66,9 @@ class AspirationDetector {
     companion object {
         /** 阈值高于底噪的 dB 增量（CLAUDE.md：+15 dB） */
         const val THRESHOLD_OFFSET_DB: Float = 15f
+
+        /** 「听得到声音」的门槛：高于底噪 6 dB。不参与送气判定 */
+        const val AUDIBLE_OFFSET_DB: Float = 6f
 
         /** 触发率通关线（CLAUDE.md：≥ 0.6） */
         const val PASS_TRIGGER_RATE: Float = 0.6f

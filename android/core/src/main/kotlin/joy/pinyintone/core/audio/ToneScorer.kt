@@ -9,8 +9,8 @@ package joy.pinyintone.core.audio
  *
  * 普通练习与自测用的是同一套计算；差别只在呈现（CLAUDE.md），所以这里不区分。
  *
- * 关卡 3（自由文本逐词练习，Android 尚未实现）以后也直接调 [evaluate]：传入由拼音推出的声调、
- * 该词的参照即可，两道闸门随之生效，与 iOS `FreeWordPracticeViewModel` 同口径。
+ * 关卡 3（自由文本逐词练习）不走这里：iOS 的关卡 3 只有走势幅度闸门、没有平调词走向闸门，
+ * 见 `FreeWordSession`（与 iOS `FreeWordPracticeViewModel` 同口径）。
  */
 class ToneScorer(
     private val f0Extractor: F0Extractor = F0Extractor(),

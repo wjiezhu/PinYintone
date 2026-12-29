@@ -1,4 +1,4 @@
-# 依赖白名单：Kotlin 标准库、AndroidX / Compose、JUnit。
+# 依赖白名单：Kotlin 标准库、AndroidX / Compose、JUnit；另有 Google 登录要用的 Credential Manager 与 Google ID。
 # 评分相关（core 模块）一律不引第三方库——与 iOS 的「零第三方依赖」同一约束（CLAUDE.md 禁令 5）。
 [versions]
 agp = "8.11.1"
@@ -10,6 +10,8 @@ lifecycle = "2.8.7"
 room = "2.7.1"
 ksp = "2.1.21-2.0.1"
 junit = "4.13.2"
+credentials = "1.5.0"
+googleid = "1.1.1"
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
@@ -26,6 +28,9 @@ androidx-room-runtime = { group = "androidx.room", name = "room-runtime", versio
 androidx-room-ktx = { group = "androidx.room", name = "room-ktx", version.ref = "room" }
 androidx-room-compiler = { group = "androidx.room", name = "room-compiler", version.ref = "room" }
 junit = { group = "junit", name = "junit", version.ref = "junit" }
+androidx-credentials = { group = "androidx.credentials", name = "credentials", version.ref = "credentials" }
+androidx-credentials-play-services-auth = { group = "androidx.credentials", name = "credentials-play-services-auth", version.ref = "credentials" }
+google-identity-googleid = { group = "com.google.android.libraries.identity.googleid", name = "googleid", version.ref = "googleid" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }

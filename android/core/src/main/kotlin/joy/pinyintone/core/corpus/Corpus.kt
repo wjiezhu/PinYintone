@@ -41,18 +41,32 @@ data class Lexeme(
     /** 母语者参照录音文件名；目前全部为 null（用理想轮廓） */
     val audioFilename: String?,
     val wordSet: WordSet?,
+    /** 关卡 1（送气）考察的声母，都在词的第一个字上。声调词条为 null */
+    val aspirationTarget: AspirationTarget? = null,
+    /** 西班牙语、意大利语释义（界面选这两种语言时显示） */
+    val spanish: String? = null,
+    val italian: String? = null,
 ) {
     /**
-     * 按界面语言取释义：阿拉伯语界面优先 Darija，其余优先法语，另一种作第二行。
-     * 没有的语言**不现编**。对应 Swift `Lexeme.glosses(for:)`。
+     * 按界面语言取释义：西班牙语、意大利语界面显示自己语言的一行；阿拉伯语界面优先 Darija，
+     * 其余优先法语，另一种作第二行。没有的语言**不现编**。对应 Swift `Lexeme.glosses(for:)`。
      */
     fun glosses(language: String): Pair<String, String?> {
+        if (language == "es" && !spanish.isNullOrEmpty()) return spanish to null
+        if (language == "it" && !italian.isNullOrEmpty()) return italian to null
         val (a, b) = if (language == "ar") darija to french else french to darija
         val primary = a.ifEmpty { b }
         val secondary = if (a.isEmpty() || b.isEmpty()) null else b
         return primary to secondary
     }
 }
+
+/** 这个词考察的声母，以及它是不是送气音。写在语料里，不从 `focus` 的说明文字里猜 */
+data class AspirationTarget(
+    /** p / t / k（送气）或 b / d / g（不送气） */
+    val initial: String,
+    val aspirated: Boolean,
+)
 
 /**
  * 语料：读 iOS 与 Android 共用的 `PinYintone/Resources/Corpus/lexemes.json`（不另存一份）。
@@ -108,6 +122,12 @@ class Corpus(val lexemes: List<Lexeme>) {
                 darija = o["darija"].str() ?: "",
                 audioFilename = o["audioFilename"].str()?.takeIf { it.isNotEmpty() },
                 wordSet = WordSet.of(o["wordSet"].str()),
+                aspirationTarget = (o["aspirationTarget"] as? Map<*, *>)?.let {
+                    val initial = it["initial"] as? String ?: return@let null
+                    AspirationTarget(initial, it["aspirated"] as? Boolean ?: true)
+                },
+                spanish = o["spanish"].str(),
+                italian = o["italian"].str(),
             )
         })
     }

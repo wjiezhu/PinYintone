@@ -118,6 +118,31 @@ class TonePracticeSession(
     /** 每次状态变化后回调（app 据此刷新界面） */
     var onChange: (() -> Unit)? = null
 
+    /**
+     * 练习过程中**实际发生**的事（研究日志挂在这里，见 `ToneResearchBridge`）。
+     * 状态机本身不知道研究采集的存在：没人听，行为完全一样。
+     */
+    interface Observer {
+        /** 进入某个词（进页面、换词、自测到下一词） */
+        fun wordLoaded(lexeme: Lexeme, mode: Mode) {}
+        /** 一次录音开始（= 一次尝试）。`priorAttempts` 是该词此前在本机的有效练习次数 */
+        fun recordingBegan(lexeme: Lexeme, mode: Mode, priorAttempts: Int) {}
+        /** 录音设备没起来 */
+        fun recordingStartFailed(permissionDenied: Boolean) {}
+        /** 还没开始录就被拒了权限（没有尝试） */
+        fun permissionDenied(lexeme: Lexeme) {}
+        fun recordingCancelled() {}
+        fun recordingInterrupted() {}
+        /** 录音结束、开始分析 */
+        fun analysisStarted() {}
+        /** 没有成绩：有声帧不足（`analysisError = false`）或分析出错 */
+        fun technicalFailure(analysisError: Boolean) {}
+        /** 有效结果。自测同样会到这里，只是不向学习者呈现 */
+        fun scored(result: ToneScorer.Outcome.Scored, mode: Mode) {}
+    }
+
+    var observer: Observer? = null
+
     val isRecording: Boolean get() = stage == Stage.Recording
     /** 录音、分析期间不能切词、切模式或播放 */
     val isBusy: Boolean get() = stage == Stage.Recording || stage == Stage.Analyzing
@@ -195,6 +220,7 @@ class TonePracticeSession(
             referenceReady = true
             stage = Stage.Ready
         }
+        observer?.wordLoaded(lex, mode)
         changed()
     }
 
@@ -274,9 +300,10 @@ class TonePracticeSession(
      * 否则「没给麦克风权限」在数据里完全不可见。
      */
     fun onPermissionDenied() {
-        if (lexeme == null) return
+        val lex = lexeme ?: return
         persistTechnicalRetry(FailureReason.PERMISSION_DENIED, 0)
         stage = Stage.Failed(Failure.MICROPHONE_DENIED)
+        observer?.permissionDenied(lex)
         changed()
     }
 
@@ -292,13 +319,15 @@ class TonePracticeSession(
      * app 不应启动录音设备。返回 true 后 app 启动设备；启动失败要调 [onRecordingStartFailed]。
      */
     fun beginRecording(): Boolean {
-        if (lexeme == null || !canRecord || stage == Stage.Recording || !referenceReady) return false
+        val lex = lexeme
+        if (lex == null || !canRecord || stage == Stage.Recording || !referenceReady) return false
         accumulatedCount = 0
         learnerCurve = FloatArray(0)
         feedback = null
         lockedReference = reference
         lockedReferenceType = referenceType
         stage = Stage.Recording
+        observer?.recordingBegan(lex, mode, store.attempts(lex.id))
         changed()
         return true
     }
@@ -314,6 +343,7 @@ class TonePracticeSession(
             if (permissionDenied) FailureReason.PERMISSION_DENIED else FailureReason.LOW_SIGNAL_QUALITY, 0)
         flushPendingReference()
         stage = Stage.Failed(if (permissionDenied) Failure.MICROPHONE_DENIED else Failure.MICROPHONE_UNAVAILABLE)
+        observer?.recordingStartFailed(permissionDenied)
         changed()
     }
 
@@ -339,6 +369,7 @@ class TonePracticeSession(
         val lex = lexeme
         if (stage != Stage.Recording || lex == null) return
         stage = Stage.Analyzing
+        observer?.analysisStarted()
         val raw = accumulated.copyOf(accumulatedCount)
         accumulatedCount = 0
 
@@ -350,6 +381,7 @@ class TonePracticeSession(
                 persistTechnicalRetry(FailureReason.INSUFFICIENT_VOICED_FRAMES, out.voicedFrames)
                 flushPendingReference()
                 stage = Stage.Failed(Failure.NO_VOICE)
+                observer?.technicalFailure(analysisError = false)
             }
             is ToneScorer.Outcome.Scored -> {
                 if (!out.dtwScore.isFinite() || out.dtwScore < 0) {
@@ -357,6 +389,7 @@ class TonePracticeSession(
                     persistTechnicalRetry(FailureReason.ANALYSIS_ERROR, out.voicedFrames)
                     flushPendingReference()
                     stage = Stage.Failed(Failure.ANALYSIS)
+                    observer?.technicalFailure(analysisError = true)
                 } else {
                     val attempt = store.incrementAttempts(lex.id)   // 只有有效结果才算练过
                     val switched = lockedReference.isNotEmpty() && !lockedReference.contentEquals(reference)
@@ -383,6 +416,7 @@ class TonePracticeSession(
                         consecutiveFailures = if (!out.passed) consecutiveFailures + 1 else 0
                         stage = Stage.Feedback
                     }
+                    observer?.scored(out, mode)
                 }
             }
         }
@@ -396,6 +430,7 @@ class TonePracticeSession(
         learnerCurve = FloatArray(0)
         flushPendingReference()
         stage = Stage.Ready
+        observer?.recordingCancelled()
         changed()
     }
 
@@ -407,6 +442,7 @@ class TonePracticeSession(
         persistTechnicalRetry(FailureReason.RECORDING_INTERRUPTED, 0)
         flushPendingReference()
         stage = Stage.Failed(Failure.INTERRUPTED)
+        observer?.recordingInterrupted()
         changed()
     }
 

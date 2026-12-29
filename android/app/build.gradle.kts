@@ -1,4 +1,5 @@
 import java.util.Properties
+import joy.pinyintone.buildlogic.CopyAppIconTask
 import joy.pinyintone.buildlogic.CopySharedCorpusTask
 import joy.pinyintone.buildlogic.GenerateIosStringsTask
 
@@ -35,6 +36,15 @@ val releaseSigning: ReleaseSigning? = findReleaseSigning()
 val productionApiBaseUrl = "https://pinyintone-backend.onrender.com"
 val apiBaseUrlOverride: String? = (findProperty("pt.apiBaseUrl") as String?)?.trim()?.takeIf { it.isNotEmpty() }
 
+// ---- Google 登录 ----
+// Credential Manager 要的是 Google Cloud 里建的 **Web** client id（后端的 GOOGLE_CLIENT_IDS 里也要有它）。
+// 用 -Ppt.googleServerClientId=... 或 android/local.properties 的 pinyintone.googleServerClientId 给出。
+// 没给时照样能打包：登录页不显示 Google 按钮，邮箱验证码登录不受影响。
+val googleServerClientId: String = listOf(
+    findProperty("pt.googleServerClientId") as String?,
+    localProps.getProperty("pinyintone.googleServerClientId"),
+).firstOrNull { !it.isNullOrBlank() }?.trim().orEmpty()
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
@@ -54,8 +64,8 @@ android {
         // API 26 = Android 8。ICU 拼音 / 分词（自由文本关卡）只在 API 29+ 启用
         minSdk = 26
         targetSdk = 35
-        versionCode = 1
-        versionName = "0.1.0"
+        versionCode = 3
+        versionName = "0.2.1"
 
         val apiBaseUrl = apiBaseUrlOverride ?: productionApiBaseUrl
         buildConfigField("String", "API_BASE_URL", "\"$apiBaseUrl\"")
@@ -63,6 +73,9 @@ android {
         manifestPlaceholders["usesCleartextTraffic"] = apiBaseUrl.startsWith("http://").toString()
         // 合成麦克风（模拟器验证）只给 debug 与 r8check，正式包恒为 false
         buildConfigField("boolean", "SYNTHETIC_MIC_ALLOWED", "false")
+        buildConfigField("String", "GOOGLE_SERVER_CLIENT_ID", "\"$googleServerClientId\"")
+        // 研究数据的测试标记：debug 与 r8check 一律是测试数据（只拿得到测试配置），正式包为 false
+        buildConfigField("boolean", "RESEARCH_TEST_CLIENT", "false")
     }
 
     signingConfigs {
@@ -82,6 +95,7 @@ android {
     buildTypes {
         debug {
             buildConfigField("boolean", "SYNTHETIC_MIC_ALLOWED", "true")
+            buildConfigField("boolean", "RESEARCH_TEST_CLIENT", "true")
         }
         release {
             // R8：压缩 + 混淆。Room / 评分不靠反射取类名，规则见 proguard-rules.pro；
@@ -97,6 +111,7 @@ android {
             signingConfig = signingConfigs.getByName("debug")
             matchingFallbacks += "release"
             buildConfigField("boolean", "SYNTHETIC_MIC_ALLOWED", "true")
+            buildConfigField("boolean", "RESEARCH_TEST_CLIENT", "true")
         }
     }
 
@@ -131,6 +146,8 @@ androidComponents {
     onVariants { variant ->
         variant.sources.res?.addGeneratedSourceDirectory(
             tasks.named<GenerateIosStringsTask>("generateIosStrings"), GenerateIosStringsTask::outputDir)
+        variant.sources.res?.addGeneratedSourceDirectory(
+            tasks.named<CopyAppIconTask>("copyAppIcon"), CopyAppIconTask::outputDir)
         variant.sources.assets?.addGeneratedSourceDirectory(
             tasks.named<CopySharedCorpusTask>("copySharedCorpus"), CopySharedCorpusTask::outputDir)
     }
@@ -149,6 +166,11 @@ dependencies {
     implementation(libs.androidx.compose.material.icons.core)
     implementation(libs.androidx.compose.ui.tooling.preview)
     debugImplementation(libs.androidx.compose.ui.tooling)
+
+    // Google 登录：Credential Manager + Google ID（只在有 Google Play 服务的手机上用得到）
+    implementation(libs.androidx.credentials)
+    implementation(libs.androidx.credentials.play.services.auth)
+    implementation(libs.google.identity.googleid)
 
     implementation(libs.androidx.room.runtime)
     implementation(libs.androidx.room.ktx)

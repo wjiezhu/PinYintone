@@ -12,3 +12,6 @@ captures/
 signing.properties
 keystore.properties
 release-signing/
+
+# 打好的安装包与 R8 映射、截图（发给参与者的包放这里，不进 git）
+dist/

@@ -32,6 +32,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.MoreVert
@@ -80,7 +81,6 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import joy.pinyintone.app.PinyintoneApp
 import joy.pinyintone.app.R
 import joy.pinyintone.app.audio.SamplePlayer
-import joy.pinyintone.app.ui.settings.UpdateBanner
 import joy.pinyintone.app.ui.theme.Pt
 import joy.pinyintone.core.practice.FeedbackStyle
 import joy.pinyintone.core.practice.TonePracticeSession
@@ -97,7 +97,7 @@ import joy.pinyintone.core.practice.TonePracticeSession.Stage
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun TonePracticeScreen(vm: TonePracticeViewModel, onOpenSettings: () -> Unit) {
+fun TonePracticeScreen(vm: TonePracticeViewModel, onBack: () -> Unit, onOpenSurvey: (String) -> Unit = {}) {
     val ui by vm.ui.collectAsStateWithLifecycle()
     val style by vm.style.collectAsStateWithLifecycle()
     val sampleAvailability by vm.player.availability.collectAsStateWithLifecycle()
@@ -105,7 +105,8 @@ fun TonePracticeScreen(vm: TonePracticeViewModel, onOpenSettings: () -> Unit) {
     val context = LocalContext.current
     val app = context.applicationContext as PinyintoneApp
     val c = Pt.colors
-    val updatePrompt by app.updates.prompt.collectAsStateWithLifecycle()
+    val postSurvey by vm.postSurveyInvitation.collectAsStateWithLifecycle()
+    fun leave() { vm.leave(); onBack() }
 
     var showWordPicker by rememberSaveable { mutableStateOf(false) }
     var showMicExplanation by rememberSaveable { mutableStateOf(false) }
@@ -133,6 +134,7 @@ fun TonePracticeScreen(vm: TonePracticeViewModel, onOpenSettings: () -> Unit) {
     }
 
     BackHandler(enabled = ui.mode == Mode.SELF_TEST) { vm.endSelfTest() }
+    BackHandler(enabled = ui.mode == Mode.PRACTICE) { leave() }
 
     val title = stringResource(if (ui.mode == Mode.SELF_TEST) R.string.self_test_title else R.string.stage2_title)
     Scaffold(
@@ -142,8 +144,14 @@ fun TonePracticeScreen(vm: TonePracticeViewModel, onOpenSettings: () -> Unit) {
                 title = title,
                 navigationIcon = {
                     if (ui.mode == Mode.SELF_TEST) {
-                        IconButton(onClick = { vm.endSelfTest() }) {
+                        IconButton(onClick = { vm.endSelfTest() }, Modifier.testTag("selfTest.exit")) {
                             Icon(Icons.Filled.Close, stringResource(R.string.self_test_exit), tint = c.textPrimary)
+                        }
+                    } else {
+                        IconButton(onClick = ::leave, Modifier.testTag("nav.back")) {
+                            // 返回箭头随阅读方向镜像
+                            Icon(Icons.AutoMirrored.Filled.ArrowBack, stringResource(R.string.common_back),
+                                 tint = c.textPrimary)
                         }
                     }
                 },
@@ -153,18 +161,15 @@ fun TonePracticeScreen(vm: TonePracticeViewModel, onOpenSettings: () -> Unit) {
                             Text(stringResource(R.string.word_picker_short), color = c.primary)
                         }
                         Box {
-                            IconButton(onClick = { showMenu = true }, enabled = !ui.isBusy) {
+                            IconButton(onClick = { showMenu = true }, enabled = !ui.isBusy,
+                                       modifier = Modifier.testTag("practice.more")) {
                                 Icon(Icons.Filled.MoreVert, stringResource(R.string.common_more), tint = c.textPrimary)
                             }
                             DropdownMenu(expanded = showMenu, onDismissRequest = { showMenu = false }) {
                                 DropdownMenuItem(
                                     text = { Text(stringResource(R.string.self_test_start)) },
                                     onClick = { showMenu = false; vm.beginSelfTest() },
-                                )
-                                DropdownMenuItem(
-                                    text = { Text(stringResource(R.string.settings_title)) },
-                                    onClick = { showMenu = false; onOpenSettings() },
-                                    modifier = Modifier.testTag("menu.settings"),
+                                    modifier = Modifier.testTag("menu.selfTest"),
                                 )
                             }
                         }
@@ -205,10 +210,6 @@ fun TonePracticeScreen(vm: TonePracticeViewModel, onOpenSettings: () -> Unit) {
                             .padding(horizontal = 20.dp).padding(bottom = 16.dp),
                         verticalArrangement = Arrangement.spacedBy(12.dp),
                     ) {
-                        // 新版本提示：只在普通练习里、不在录音分析中出现；失败或没有新版本时什么也没有
-                        updatePrompt?.let { prompt ->
-                            UpdateBanner(prompt, onDismiss = { app.updates.dismiss() }, Modifier.padding(top = 8.dp))
-                        }
                         LexemeCard(lexeme, Modifier.padding(top = 8.dp))
                         ModeTabs(style, enabled = !ui.isBusy, onSelect = vm::setStyle)
                         Box(Modifier.fillMaxWidth().height(220.dp)) {
@@ -227,7 +228,8 @@ fun TonePracticeScreen(vm: TonePracticeViewModel, onOpenSettings: () -> Unit) {
                                 onAction = { openTtsSettings(context) },
                             )
                         }
-                        StatusArea(ui, onTryAgain = vm::tryAgain, onOpenSettings = { openAppSettings(context) })
+                        StatusArea(ui, onTryAgain = vm::tryAgain, onOpenSettings = { openAppSettings(context) },
+                                   onShown = vm::feedbackShown)
                     }
                 }
             }
@@ -239,6 +241,30 @@ fun TonePracticeScreen(vm: TonePracticeViewModel, onOpenSettings: () -> Unit) {
             showWordPicker = false
             vm.select(it)
         })
+    }
+
+    // 使用后问卷的邀请：在用户结束当前反馈之后出现（换词、再试、离开页面），三个出口并列可见
+    if (postSurvey) {
+        AlertDialog(
+            onDismissRequest = { vm.answerPostSurveyInvitation(TonePracticeViewModel.SurveyChoice.LATER) },
+            title = { Text(stringResource(R.string.survey_post_invite_title)) },
+            text = { Text(stringResource(R.string.survey_post_invite_body), color = c.textPrimary) },
+            confirmButton = {
+                Button(onClick = {
+                    vm.answerPostSurveyInvitation(TonePracticeViewModel.SurveyChoice.NOW)
+                    onOpenSurvey(joy.pinyintone.core.research.SurveyCenter.POST_KEY)
+                }, Modifier.testTag("surveyInvite.start")) { Text(stringResource(R.string.survey_start_now)) }
+            },
+            dismissButton = {
+                Column(horizontalAlignment = Alignment.End) {
+                    TextButton(onClick = { vm.answerPostSurveyInvitation(TonePracticeViewModel.SurveyChoice.LATER) },
+                               Modifier.testTag("surveyInvite.later")) { Text(stringResource(R.string.survey_later)) }
+                    TextButton(onClick = { vm.answerPostSurveyInvitation(TonePracticeViewModel.SurveyChoice.DECLINE) },
+                               Modifier.testTag("surveyInvite.decline")) { Text(stringResource(R.string.survey_decline)) }
+                }
+            },
+            containerColor = c.surface,
+        )
     }
 
     if (showMicExplanation) {
@@ -294,14 +320,14 @@ private fun ModeTabs(style: FeedbackStyle, enabled: Boolean, onSelect: (Feedback
 
 /** 图下方：按状态说明「现在是什么情况、下一步做什么」。技术失败**不显示成低分** */
 @Composable
-private fun StatusArea(ui: PracticeUi, onTryAgain: () -> Unit, onOpenSettings: () -> Unit) {
+private fun StatusArea(ui: PracticeUi, onTryAgain: () -> Unit, onOpenSettings: () -> Unit, onShown: () -> Unit) {
     val c = Pt.colors
     when (val stage = ui.stage) {
         Stage.Preparing -> StatusLine(stringResource(R.string.tone_stage_preparing), spinning = true)
         Stage.Ready -> StatusLine(stringResource(R.string.tone_stage_ready))
         Stage.Recording -> StatusLine(stringResource(R.string.tone_stage_recording), color = c.textPrimary)
         Stage.Analyzing -> StatusLine(stringResource(R.string.tone_stage_analyzing), spinning = true)
-        Stage.Feedback -> ui.feedback?.let { ResultBlock(it, ui.consecutiveFailures, onTryAgain) }
+        Stage.Feedback -> ui.feedback?.let { ResultBlock(it, ui.consecutiveFailures, onTryAgain, onShown) }
         is Stage.Failed -> FailureBlock(
             message = stringResource(failureMessage(stage.failure)),
             actionLabel = if (stage.failure.offersSettings) stringResource(R.string.onboarding_open_settings) else null,
@@ -324,8 +350,11 @@ private fun StatusLine(text: String, spinning: Boolean = false, color: androidx.
 /** 本次结果：只说这一次录音，不称「能力评分」。分数是形成性反馈 */
 @OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
 @Composable
-private fun ResultBlock(fb: TonePracticeSession.Feedback, consecutiveFailures: Int, onTryAgain: () -> Unit) {
+private fun ResultBlock(fb: TonePracticeSession.Feedback, consecutiveFailures: Int, onTryAgain: () -> Unit,
+                        onShown: () -> Unit) {
     val c = Pt.colors
+    // 结果区真的出现在屏幕上了：记一次「反馈已显示」（按尝试去重，重组不会重复记）
+    LaunchedEffect(fb) { onShown() }
     Column(Modifier.fillMaxWidth()) {
         Text(stringResource(R.string.result_title), Modifier.semantics { heading() },
              style = MaterialTheme.typography.titleMedium, color = c.textPrimary)
@@ -550,13 +579,13 @@ private fun WordPickerSheet(ui: PracticeUi, onDismiss: () -> Unit, onPick: (Stri
 private fun stripTones(s: String): String =
     java.text.Normalizer.normalize(s, java.text.Normalizer.Form.NFD).replace(Regex("\\p{Mn}+"), "").replace(" ", "").lowercase()
 
-private fun openAppSettings(context: Context) {
+fun openAppSettings(context: Context) {
     val intent = Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", context.packageName, null))
     try { context.startActivity(intent) } catch (_: ActivityNotFoundException) {}
 }
 
 /** 去系统里下载中文语音：先试引擎的「安装语音数据」，不行就开系统的文字转语音设置 */
-private fun openTtsSettings(context: Context) {
+fun openTtsSettings(context: Context) {
     val candidates = listOf(
         Intent(TextToSpeech.Engine.ACTION_INSTALL_TTS_DATA),
         Intent("com.android.settings.TTS_SETTINGS"),

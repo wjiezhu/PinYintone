@@ -44,7 +44,8 @@ import joy.pinyintone.core.theme.ThemeTokens
  * 没有可画的基频时显示中性的空状态，不画假曲线。
  */
 @Composable
-fun F0Chart(reference: FloatArray, learner: FloatArray, modifier: Modifier = Modifier) {
+fun F0Chart(reference: FloatArray, learner: FloatArray, modifier: Modifier = Modifier,
+            referenceLegend: Int = R.string.legend_native) {
     val c = Pt.colors
     val curves = remember(reference, learner) { ChartGeometry.curves(reference, learner) }
     val a11y = stringResource(
@@ -71,7 +72,7 @@ fun F0Chart(reference: FloatArray, learner: FloatArray, modifier: Modifier = Mod
                 horizontalArrangement = Arrangement.spacedBy(24.dp, Alignment.CenterHorizontally),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                LegendItem(c.primary, dashed = false, text = stringResource(R.string.legend_native))
+                LegendItem(c.primary, dashed = false, text = stringResource(referenceLegend))
                 LegendItem(c.learnerAccent, dashed = true, text = stringResource(R.string.legend_you))
             }
         }
